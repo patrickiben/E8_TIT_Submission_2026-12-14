@@ -1,0 +1,1981 @@
+{
+  "schema_version": "g14-companion-manifest/v3",
+  "edition": "QC14 publication-grade multimodal edition, 13 December 2026",
+  "status": "local edition",
+  "release_order": "AFTER_G12_FROZEN_MANUSCRIPT",
+  "source_roles": {
+    "manuscript": "paper/PROPOSED_E8_QC14.tex",
+    "companion": "teaching/E8_QC14_Companion.md"
+  },
+  "canonical_sources": {
+    "paper/PROPOSED_E8_QC14.tex": {
+      "sha256": "2d9f0068bf3b1db3591f0c391fc9b6e041944e1eb3994b61c3c0de7c8a9a3fc5",
+      "lines": 1524,
+      "line_locator_basis": "inclusive source lines"
+    },
+    "teaching/E8_QC14_Companion.md": {
+      "sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+      "lines": 883
+    }
+  },
+  "entry_count": 62,
+  "entries": [
+    {
+      "index": 1,
+      "key": "P01",
+      "title": "What counts as a successful recovery",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        53,
+        73
+      ],
+      "source_excerpt_sha256": "e6ccf2884666e0a838add3bb6c7ff382e046f549b7aad16af4e13a53f361c99d",
+      "body_sha256": "b46791923d620b74660bc3acb3895993cc34992829c9fe351721e0700e9410ac",
+      "evidence_status": "Interpretive. This passage sets the reading question and its context.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "reading-1"
+      ]
+    },
+    {
+      "index": 2,
+      "key": "P02",
+      "title": "What may change when bits are redistributed",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        74,
+        91
+      ],
+      "source_excerpt_sha256": "74ec2db4dc54e25e4dc9019387c904ecf0bd667af9abf9c4bf970b2c4db9715d",
+      "body_sha256": "abef154b282231085eba5e204f0c1f5f474767342addcb43c7ff4035093ad124",
+      "evidence_status": "Definition. These terms fix how the experiment counts outcomes.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "reading-2"
+      ]
+    },
+    {
+      "index": 3,
+      "key": "P03",
+      "title": "Why the scalar minimum needs two directions",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        92,
+        109
+      ],
+      "source_excerpt_sha256": "e85b5b78c0ff592ce41993bf8d2aa9c7337c3b33197e9a0805ca2b7a9779a04f",
+      "body_sha256": "594ab0c6c7d6c84edc8567e97ac75c3592de60ca3fe4e0b99767a103a3e33a4d",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-3",
+        "scalarminimum",
+        "bytesaving",
+        "scalarfeasible"
+      ]
+    },
+    {
+      "index": 4,
+      "key": "P04",
+      "title": "A target between two bounds",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        110,
+        148
+      ],
+      "source_excerpt_sha256": "48be504f3a523ab0df076c1d6d5afb25211faafe89707681e305386e0648140e",
+      "body_sha256": "ab13f3b6cfd790b11123f50c4a2bee71080e40728af77c1ceaba769c86e32a14",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-4",
+        "primary",
+        "bytesaving"
+      ]
+    },
+    {
+      "index": 5,
+      "key": "P05",
+      "title": "The same budget can carry different mixtures",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        149,
+        175
+      ],
+      "source_excerpt_sha256": "831e77987eb361af70d1cd1888cfbb274f6927d725e4f9110b0b1d50f5c94d9f",
+      "body_sha256": "3f7795f63ee7232371df45b0097c85b6a1d82f0902657162068bda29b38506fc",
+      "evidence_status": "Interpretive. This passage sets the reading question and its context.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "reading-5"
+      ]
+    },
+    {
+      "index": 6,
+      "key": "P06",
+      "title": "The shared source of rounding",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        176,
+        186
+      ],
+      "source_excerpt_sha256": "afaf9df9d44624f2b0f3eb4a4517ce1de10ede9e484ee1222a1c3c99109161e5",
+      "body_sha256": "bafc9ce519d961235cdd9d303eaa7ffce54ec87294de6ebfe7e46cc1c68347da",
+      "evidence_status": "Interpretive. This passage sets the reading question and its context.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "reading-6"
+      ]
+    },
+    {
+      "index": 7,
+      "key": "P07",
+      "title": "A direction that looks the same",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        187,
+        209
+      ],
+      "source_excerpt_sha256": "6aefeb6c4215760db65dcf9e80bf1578480766d22e275d58a7ca9efba720dbaf",
+      "body_sha256": "e262012aed5a7c5955efb773f1f96191acd7a3cd9abfa4295010840b8e826078",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-7"
+      ]
+    },
+    {
+      "index": 8,
+      "key": "P08",
+      "title": "What earlier work supplies",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        210,
+        227
+      ],
+      "source_excerpt_sha256": "0f0e5d126f3b9e6f393084507829e7225397396aae0dba22ecfb89285df836a5",
+      "body_sha256": "d0515aba2e81eb1726b4ce5aade1a0afdf2ead4b5f0fb9573ff9ebe1885068e2",
+      "evidence_status": "Interpretive. This passage sets the reading question and its context.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "reading-8",
+        "G"
+      ]
+    },
+    {
+      "index": 9,
+      "key": "P09",
+      "title": "Using all eight positions",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        228,
+        238
+      ],
+      "source_excerpt_sha256": "93a8e35d5379086d3ce3596b91ebf97857153c2fae5965b44d61a99494d5be98",
+      "body_sha256": "56e1ab0e64ce1addd97414f2bcdcc57d2739db5bf111aac70c68ac4a8263e434",
+      "evidence_status": "Definition. These terms fix how the experiment counts outcomes.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "reading-9"
+      ]
+    },
+    {
+      "index": 10,
+      "key": "P10",
+      "title": "A near wall and a sure crossing",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        239,
+        260
+      ],
+      "source_excerpt_sha256": "cf3fd6327b1267c9a444f08b8adee60376cd4daac4e45a8db820c12ff997401a",
+      "body_sha256": "3e18481b9be7bbfa764d1a6fb628475a5519928781ea868dfae42930e8a9dbe8",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-10",
+        "faces"
+      ]
+    },
+    {
+      "index": 11,
+      "key": "P11",
+      "title": "Signs from seven labels",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        261,
+        284
+      ],
+      "source_excerpt_sha256": "bd1beb729285744ceff2580a690deb86479845befb94618cd5247fb33a46c148",
+      "body_sha256": "a262b28ea25965597b75c27ab86f4079d13165c6a61115b0cc16ef301c62c081",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-11",
+        "code"
+      ]
+    },
+    {
+      "index": 12,
+      "key": "P12",
+      "title": "A map in two coordinate systems",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        285,
+        308
+      ],
+      "source_excerpt_sha256": "eded78748c69c9fe3aa2a6004576a755d7ef8742350253ad23d0fd0513ba638e",
+      "body_sha256": "59c2293dec347d09e4c1f1edce4dcc4db947a5d32e1d7d1e107a290514b28285",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-12"
+      ]
+    },
+    {
+      "index": 13,
+      "key": "P13",
+      "title": "Reading the diagram in both directions",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        309,
+        328
+      ],
+      "source_excerpt_sha256": "fe74be0794478ff331e80e22f90f5e0b096d40ac51576c006f37ce993c7eca58",
+      "body_sha256": "d638be59a3707c2a677a729f6c4583c20d9bc735ae55a632584e65952f13ed9e",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-13"
+      ]
+    },
+    {
+      "index": 14,
+      "key": "P14",
+      "title": "How the errors combine",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        329,
+        343
+      ],
+      "source_excerpt_sha256": "c6eab2b0b0e0a9aa337af95c0a4e66482447e92d6b3efa8a8baeb4796567200c",
+      "body_sha256": "9f965292c1b8e26d7184532ac342e0fadccfc04524af57096b90910889c373f0",
+      "evidence_status": "Definition. These terms fix how the experiment counts outcomes.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "reading-14"
+      ]
+    },
+    {
+      "index": 15,
+      "key": "P15",
+      "title": "Three ways to model the same machine",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        344,
+        363
+      ],
+      "source_excerpt_sha256": "ed86088616ffc5e0fb79eb24ef8b5e7abff2795e82a75b59e21e8eab2cfa26af",
+      "body_sha256": "525657aec252758864a346d2cde296deebd15340ed8893e2752732d8da295acd",
+      "evidence_status": "Definition. These terms fix how the experiment counts outcomes.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "reading-15",
+        "U",
+        "A"
+      ]
+    },
+    {
+      "index": 16,
+      "key": "P16",
+      "title": "Why the stride matters",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        364,
+        373
+      ],
+      "source_excerpt_sha256": "ab5409b20f9796aa9b00c700ff94a4336c4d97b344489d0ae4c9591a5e9c49af",
+      "body_sha256": "4c3a720117527cc5238b02b9129af952e2567b890d34a88787e3c8ebc5c2fc93",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-16",
+        "terms"
+      ]
+    },
+    {
+      "index": 17,
+      "key": "P17",
+      "title": "Making a table of one score",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        374,
+        397
+      ],
+      "source_excerpt_sha256": "681f89f8f14a9526c75df16305d2c6f862a585f07d542fcd5e1ce3655f708e2b",
+      "body_sha256": "f4a65072752abba3ec7b991c8c499c86272049c1a4e9f6a8be0d71e913629530",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-17"
+      ]
+    },
+    {
+      "index": 18,
+      "key": "P18",
+      "title": "Hold the cutoff still",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        398,
+        428
+      ],
+      "source_excerpt_sha256": "ed49c0599204e1307537b711aeb13e7fbd58ad1cc8dc47730e0e23421f8a438f",
+      "body_sha256": "8e26484d521668ffa1f6b8cb5a313bc1cbb4db9bb0977c467724ef58c8b9bd5b",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-18",
+        "offset"
+      ]
+    },
+    {
+      "index": 19,
+      "key": "P19",
+      "title": "A byte can move the wall",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        429,
+        441
+      ],
+      "source_excerpt_sha256": "ece6f17db5bbaedd56cdd2461a59074ecea73fced28dcb83d151785b4de57fd3",
+      "body_sha256": "72accd6af5ec4c1cf1ffc841bf15d93fadc1a8ab964f0f3cee32ff90153bce5a",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-19"
+      ]
+    },
+    {
+      "index": 20,
+      "key": "P20",
+      "title": "Counting opposite directions once",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        442,
+        474
+      ],
+      "source_excerpt_sha256": "30af6aedd4229d0a2f08119942275af96de24e496374b00730280230e3e5fa4c",
+      "body_sha256": "93d4c38497793a7dff3d6739e7025a2f2b8594b3ab065d726f44a5d9888d8a4a",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-20",
+        "group"
+      ]
+    },
+    {
+      "index": 21,
+      "key": "P21",
+      "title": "One extra endpoint",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        475,
+        484
+      ],
+      "source_excerpt_sha256": "98f8967e704d2d4a8f0e8653ec470de41dbdfb7acf6a156c42c9275666ac5d96",
+      "body_sha256": "da9d7bd8d0879f7c8d6fc3ce1c7e7c4ffb66d2d6e335efe0bde50c2b51550951",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-21"
+      ]
+    },
+    {
+      "index": 22,
+      "key": "P22",
+      "title": "Building a bound for the whole message",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        485,
+        505
+      ],
+      "source_excerpt_sha256": "2b2094b22a5555078b2f9af7290166d460fd20dc486f42632e253f79751c703d",
+      "body_sha256": "95822018723e12f8e5280a9168e870e539f7566ee982a2b40f1b9e4dd1344064",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-22",
+        "fullB"
+      ]
+    },
+    {
+      "index": 23,
+      "key": "P23",
+      "title": "Equal space on the wire",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        506,
+        540
+      ],
+      "source_excerpt_sha256": "29c107cd54da6a82dcb175e80323da516c02f017f312c0ff2e24fba73de27fd8",
+      "body_sha256": "31e648774da83fd1b82142bb1dae1eb5ba0988eee3d1f4af62ae872120c2dc95",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-23",
+        "secondary"
+      ]
+    },
+    {
+      "index": 24,
+      "key": "P24",
+      "title": "A bit that must flip",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        541,
+        562
+      ],
+      "source_excerpt_sha256": "d3f019c88ca9c7051c12a4ab21f20b0955caeb93dc72f1df32e09fadb5d2e24c",
+      "body_sha256": "aef0e01357a5dbce88bec4dd5767e6edb4982e61410a321e14eaa3f41cc66690",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-24",
+        "errors",
+        "scalar"
+      ]
+    },
+    {
+      "index": 25,
+      "key": "P25",
+      "title": "A shortcut that misses the risk",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        563,
+        577
+      ],
+      "source_excerpt_sha256": "76fdf4aa4d5398b97c12ddb1eba6766c062694d3bce6bcd30ffd54e1bb643b8f",
+      "body_sha256": "8018ad3b21783dcbcdc0bb91e0ecd75fecc6cf0d335852529e3912703170c723",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-25"
+      ]
+    },
+    {
+      "index": 26,
+      "key": "P26",
+      "title": "Read the budget by columns",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        578,
+        613
+      ],
+      "source_excerpt_sha256": "301354959824697ab4f546073899e54d50c14d5c11879ab54ee9412ba9f768c2",
+      "body_sha256": "2fca982447e30789b5110498159362a52916015dd9b475e712561d53dfa78643",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-26"
+      ]
+    },
+    {
+      "index": 27,
+      "key": "P27",
+      "title": "One test for every byte",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        614,
+        630
+      ],
+      "source_excerpt_sha256": "446a2dbb8216d9e6365799f9a1b9a717b2bf521bdc5660eb2c9511dfa78d3c5f",
+      "body_sha256": "c5ac2fc4f2001f06398ada5f4baf13893c3ca5399550b92da34e588387237021",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-27",
+        "shift"
+      ]
+    },
+    {
+      "index": 28,
+      "key": "P28",
+      "title": "Inside a rounding group",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        631,
+        646
+      ],
+      "source_excerpt_sha256": "b9796b81c76a622e96ed173aa8dfdb0e7ee5cbf8cdbdb77e1994e2ea916ade3c",
+      "body_sha256": "0d7d8fe05deffba9707efcf5be1b8081af4ab1c6eb6047e9ac7042af686bfa93",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-28"
+      ]
+    },
+    {
+      "index": 29,
+      "key": "P29",
+      "title": "From mixing to a safe multiplier",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        647,
+        667
+      ],
+      "source_excerpt_sha256": "a30b4b8bb543fe30a3c294f9d47315a1d65831b7ceb7d62ffbe59ae99f600dfe",
+      "body_sha256": "f9070cf950db3a073079daa5aba22b9c227aa8e49b75f0c4138eb88f3a6cbbaf",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-29",
+        "density",
+        "regular"
+      ]
+    },
+    {
+      "index": 30,
+      "key": "P30",
+      "title": "Leaving a gap in the sum",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        668,
+        683
+      ],
+      "source_excerpt_sha256": "0ffe9c8b31be98231f529697337993f6ceaa75030f3f694c2aa89ee9c18c80e0",
+      "body_sha256": "f8237f54739d6f355100659b2d6b98ef8a5fe28e996be7a12f92c6dcad21c96b",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-30"
+      ]
+    },
+    {
+      "index": 31,
+      "key": "P31",
+      "title": "What the missing terms pay for",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        684,
+        703
+      ],
+      "source_excerpt_sha256": "91d5d61cfebf521d03f59e62aab23ada99c154282a2e9a6223dad7dc2e6b37d4",
+      "body_sha256": "cd8de50cb5a09dab9680b7310b9f8ab36292f48a384bc5013c30fc38696cacfb",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-31",
+        "delete"
+      ]
+    },
+    {
+      "index": 32,
+      "key": "P32",
+      "title": "Losses that a minimum must pay",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        704,
+        729
+      ],
+      "source_excerpt_sha256": "61c49e500be27b7e2f7d6683ed97977feaf3c55974eb65ac307a24fbd4b4bd03",
+      "body_sha256": "9aad2817768d649334515f21f9234a4dc2b037904602c307dda605ad0f940dcf",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-32",
+        "scalarjoint"
+      ]
+    },
+    {
+      "index": 33,
+      "key": "P33",
+      "title": "From a rounded number to an incorrect bit",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        730,
+        746
+      ],
+      "source_excerpt_sha256": "e5bf10f48b75c04c0369810bd81666ef9fc4523a2617d47e0999b81644f9f3f8",
+      "body_sha256": "c33335b05a5c168f49e588cae6afbbb626013e8d08b30dea1677c2974d7698d5",
+      "evidence_status": "Definition. These terms fix how the experiment counts outcomes.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "reading-33",
+        "scalarallocation"
+      ]
+    },
+    {
+      "index": 34,
+      "key": "P34",
+      "title": "What survives the subtraction",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        747,
+        757
+      ],
+      "source_excerpt_sha256": "d4bf13ca3b20c49dbe4886976da549dab6d72d863ef346d4f87d699cb8af76b4",
+      "body_sha256": "f4f63037d3c7e24c33ef515ecc72c39b62dbcd6e40557c81587ec5274d5da1d8",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-34"
+      ]
+    },
+    {
+      "index": 35,
+      "key": "P35",
+      "title": "When the public mixing leaves all choices",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        758,
+        778
+      ],
+      "source_excerpt_sha256": "da974b0daa4a49d6f05827420b40d86e736ee26ad94cee74ab478de7e81d4211",
+      "body_sha256": "f8cf39fdd6fdbe754958fcd4a1e17a2e3dbfc4946bca625aa3b788345b5d5c90",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-35"
+      ]
+    },
+    {
+      "index": 36,
+      "key": "P36",
+      "title": "Keep the choices inside a rounding group",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        779,
+        792
+      ],
+      "source_excerpt_sha256": "d5caa9561fedc8abcef67a9be797a9150652c4e746a6ef07fdb96fdd72c00869",
+      "body_sha256": "03dfbd4eae53000660d77d6a8982fda6e1dadd356f1594dbd0a6b1efa35e4cdb",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-36"
+      ]
+    },
+    {
+      "index": 37,
+      "key": "P37",
+      "title": "How mixing gives a floor on each residue",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        793,
+        823
+      ],
+      "source_excerpt_sha256": "8a6177d14112939fce78585cad4ce3727a4bf12fb626e52bfa7add4d7048231f",
+      "body_sha256": "bf14bc8920fcd38a0778e7523ef97e9ec509936487877a2e0d29dc55450e0740",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-37"
+      ]
+    },
+    {
+      "index": 38,
+      "key": "P38",
+      "title": "Which losses belong in a lower bound",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        824,
+        838
+      ],
+      "source_excerpt_sha256": "f3ab4edb90adeddd27f4f99373ea82f02e236f932b13c7aca16ddde2534950e5",
+      "body_sha256": "f60b890430021ec748442f2cd87e59a74d8842ab88d72e99cdb82180591fae0e",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-38",
+        "scalarfine"
+      ]
+    },
+    {
+      "index": 39,
+      "key": "P39",
+      "title": "Pay only for a rare channel loss that matters",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        839,
+        864
+      ],
+      "source_excerpt_sha256": "4f0b102e9250be35eecf859382824ebb32c6b853636f2243abb7c3b8fc44d305",
+      "body_sha256": "82c2011dd2ad9ce54ae10fb719c4ad97e2f6cff615f20259d8f6d3b17e201588",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-39",
+        "scalartilt"
+      ]
+    },
+    {
+      "index": 40,
+      "key": "P40",
+      "title": "When many bits can fail on the same draw",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        865,
+        904
+      ],
+      "source_excerpt_sha256": "63cb033c1c975430cab0914d91c2fc0e27597af24c7d94c5af2d42edc8fff745",
+      "body_sha256": "b494ee1d4c7565a0eb471f90c4834fb24f90b806c9b554a5b8d8bf959577e34a",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-40",
+        "scalarpair"
+      ]
+    },
+    {
+      "index": 41,
+      "key": "P41",
+      "title": "Where variability survives coarse rounding",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        905,
+        920
+      ],
+      "source_excerpt_sha256": "b1ba70ceb2810c4742ee21683ab0df3105caab202393254a29f103a42d17f7b5",
+      "body_sha256": "6509d83ebe33c3999f491beaf36b725fec309315a909c8afb8dfda473d56c7a8",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-41",
+        "scalarcoarse"
+      ]
+    },
+    {
+      "index": 42,
+      "key": "P42",
+      "title": "Why the largest grid makes a good pivot",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        921,
+        944
+      ],
+      "source_excerpt_sha256": "97f29cc80a44c674cd4d05328429e027186d9464f5b761b1e9bc129378eabc90",
+      "body_sha256": "cce3ede3b340352fed3012eb76e1d96858bfaf2b66162cda862eabb5731c01c7",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-42"
+      ]
+    },
+    {
+      "index": 43,
+      "key": "P43",
+      "title": "Combining a coarse source of free digits with a pivot",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        945,
+        974
+      ],
+      "source_excerpt_sha256": "ddd9bc1ffa3344d3aabfd4917bcd8da40c299204d2c85d90348471de913af3f4",
+      "body_sha256": "6eddfba5b820e72adb5a8b2c3a3369caf15b600073ef3c70d95bad6c0e757a8b",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-43"
+      ]
+    },
+    {
+      "index": 44,
+      "key": "P44",
+      "title": "How the scalar design at the next length clears the target",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        975,
+        1008
+      ],
+      "source_excerpt_sha256": "9e6706ab7d436076e5d2a9fda77d474077731a1ff47d2914b9080587fce55a2e",
+      "body_sha256": "116a4faf3c9be6fdd4079ca7c4061ded227716ed5f39b6340ab2f3934803067a",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-44",
+        "scalarfeasible"
+      ]
+    },
+    {
+      "index": 45,
+      "key": "P45",
+      "title": "A complete list of shorter choices",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1009,
+        1019
+      ],
+      "source_excerpt_sha256": "399eb0ff46e2f5f43c43175f83a31e9042854a662674021975a8122ee021f6a6",
+      "body_sha256": "6e1901f20b116e3d56b5c448f35166c04c8d5641eb00c417ddceaa4b42479bbb",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-45",
+        "scalarallocation",
+        "scalarminimum"
+      ]
+    },
+    {
+      "index": 46,
+      "key": "P46",
+      "title": "Reading the smallest certified margin",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1020,
+        1041
+      ],
+      "source_excerpt_sha256": "26df78e6188f6f3c2a5e06c68688e883b89a081d5591f814b71fcc4f145e55ba",
+      "body_sha256": "61993e401130641be3bbe84a11216fdde868be1c7363ac5c3eb3895749ced88f",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-46"
+      ]
+    },
+    {
+      "index": 47,
+      "key": "P47",
+      "title": "Repairing odd parity",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1042,
+        1055
+      ],
+      "source_excerpt_sha256": "98d8f15d0191b7b76f473708c10af8f7cd6cba35b8adebe703ba77a9b0fcac02",
+      "body_sha256": "faba6dcd6457b64ce40ddf6d9bbae890db8be5491af229668194c8c21d64fea3",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-47",
+        "timing"
+      ]
+    },
+    {
+      "index": 48,
+      "key": "P48",
+      "title": "What a compiled program can show",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1056,
+        1064
+      ],
+      "source_excerpt_sha256": "171d8d3a50fe953b64d1f94576f01d53c22f50ff901d4287517face6e7b4b62d",
+      "body_sha256": "b31f72cb4df404256d6f520467b1ccf42e4de68414c4cbdf6d8ede9630f28cf6",
+      "evidence_status": "Scope. Keep the conclusion within the stated evidence and assumptions.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "reading-48",
+        "implementation"
+      ]
+    },
+    {
+      "index": 49,
+      "key": "P49",
+      "title": "Putting a name to the evidence",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1065,
+        1133
+      ],
+      "source_excerpt_sha256": "0fb80709968a8061e5ce9b37c03c27aa364f727b46ef1cd356cf1a9311d2e37c",
+      "body_sha256": "436fbb75d1bee9ddbc6fc3922844d4e013b5ea580b61698d3a8f8914ec0cbabb",
+      "evidence_status": "Scope. Keep the conclusion within the stated evidence and assumptions.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "reading-49",
+        "arithmetic"
+      ]
+    },
+    {
+      "index": 50,
+      "key": "P50",
+      "title": "Why the nearest walls suffice",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1134,
+        1151
+      ],
+      "source_excerpt_sha256": "144101020a8a59a419dd1bc198f0d3aa1e94f5d0ae7430d4a3789fdb060046a1",
+      "body_sha256": "7935f230ea0d38840e2bd0ea95018975e09e692b49ccd24f4f5754118e4af27e",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-50"
+      ]
+    },
+    {
+      "index": 51,
+      "key": "P51",
+      "title": "One orbit with several noise laws",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1152,
+        1178
+      ],
+      "source_excerpt_sha256": "5e9d47a9dfbf40b113136d6163a82dab8879c3086e03576f5fd78c7ae8faa280",
+      "body_sha256": "41a60991fc9696aaf5346e39e3c62520b7ad62832d8d16859541593624ef0443",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-51"
+      ]
+    },
+    {
+      "index": 52,
+      "key": "P52",
+      "title": "What equal spread can hide",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1179,
+        1193
+      ],
+      "source_excerpt_sha256": "e995ba74d2c492f66cbd654bf79c3333b0b929b4cf69b4b49a59fb91d3576f66",
+      "body_sha256": "26a8fad74cab6860dc946b0210b31cb0d013f7eb21e9fcab7e6c71b316194597",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-52"
+      ]
+    },
+    {
+      "index": 53,
+      "key": "P53",
+      "title": "A second route to an upper bound",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1194,
+        1213
+      ],
+      "source_excerpt_sha256": "d4cec85494caeec0e42b1bbaa300b395403d277e17715316754391d704801432",
+      "body_sha256": "0a5fc9f98c603867f389a0dba3dc10680c7734009b9872411089f70816fb0a1d",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-53"
+      ]
+    },
+    {
+      "index": 54,
+      "key": "P54",
+      "title": "When a crossing costs a byte",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1214,
+        1248
+      ],
+      "source_excerpt_sha256": "61069104865459ab0c30f7fd499909a1739304e33991d7d2407876be48e0f289",
+      "body_sha256": "56307c6561092a57a9ec31279659f48776fb103dfcabb167966c5e9437d7b6a4",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-54"
+      ]
+    },
+    {
+      "index": 55,
+      "key": "P55",
+      "title": "Where the missing probability goes",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1249,
+        1266
+      ],
+      "source_excerpt_sha256": "0d2dc9d1530c1357137d2719a88d55fb8c9d33568261505319ec1a13e75b62be",
+      "body_sha256": "59bccedebb5e9b442e038e14d606af05ee5916289b43a501dd54c8d311ba880e",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-55",
+        "H"
+      ]
+    },
+    {
+      "index": 56,
+      "key": "P56",
+      "title": "Counting sums around a circle",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1267,
+        1281
+      ],
+      "source_excerpt_sha256": "00ceb5bd3d4b5a0872cccf5bca9f8cd183de306e57480fa58d22e064147bd4e1",
+      "body_sha256": "3245b9f1fc0ac6fcd909e017da610f4706d4313a7ff50e898d5549f146e26cf0",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-56"
+      ]
+    },
+    {
+      "index": 57,
+      "key": "P57",
+      "title": "A different question about a lattice",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1282,
+        1314
+      ],
+      "source_excerpt_sha256": "e1b94c915e2c971b0907328d3ecae3dd0c9ddf3ef9ea43df106cf1b3c1a9fa70",
+      "body_sha256": "574b63b1eff23017e40ec59729841b742c6c688c8cce81f7493aed945935515c",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-57",
+        "smoothing"
+      ]
+    },
+    {
+      "index": 58,
+      "key": "P58",
+      "title": "Timing one small piece",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1315,
+        1348
+      ],
+      "source_excerpt_sha256": "a3856935a973b9211599b73fc1a0b85e2f2b31c6ac0632cca77c44884e58318b",
+      "body_sha256": "21fb40c903a4c2a09a8229de11280c84c5ba1f84059cc2c21f29760dd6bb2951",
+      "evidence_status": "Measured - dated observations. The timings concern the reported trials.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "reading-58",
+        "B"
+      ]
+    },
+    {
+      "index": 59,
+      "key": "P59",
+      "title": "Timing the full operation",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1349,
+        1395
+      ],
+      "source_excerpt_sha256": "a9f55decc1b6a87abe650dcb0293cf0f3d27d92e14cbf9087e97dc260ba9ef68",
+      "body_sha256": "c14096e0d2c9836777cc108242f9b037b64956ebf5db263636d4c1a0ba7267ea",
+      "evidence_status": "Measured - dated observations. The timings concern the reported trials.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "reading-59",
+        "measurements"
+      ]
+    },
+    {
+      "index": 60,
+      "key": "P60",
+      "title": "Why a simple estimate stops early",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1396,
+        1423
+      ],
+      "source_excerpt_sha256": "cdef10bf1197f4b79dce1bb70a223445c1bc83adcbd08f5fa3a71eccea5977d9",
+      "body_sha256": "b853a0473e41b74ecab314f1f3636398de7e714be1f02c07246ab7e9e7d5af9f",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-60",
+        "baseline"
+      ]
+    },
+    {
+      "index": 61,
+      "key": "P61",
+      "title": "Testing several zeros at once",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1424,
+        1440
+      ],
+      "source_excerpt_sha256": "14e3e50a5175161513fbf3759918b0e1f0bf7e11d04b9ec8c596bbe71450272c",
+      "body_sha256": "5a8c0bd51261d651c9b481101ce837441ed5211fc8a02963fc96a54bd1ec9c99",
+      "evidence_status": "Analytic. This step uses a mathematical argument with the stated inputs.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "reading-61"
+      ]
+    },
+    {
+      "index": 62,
+      "key": "P62",
+      "title": "The last rare event",
+      "section": "Reading the argument passage by passage",
+      "source_range": [
+        1441,
+        1454
+      ],
+      "source_excerpt_sha256": "c64ae4e47beac5589fa06088ea5c7f0daf2040e567840c64859c0a8426a25641",
+      "body_sha256": "1c681aeaf14d333aa46896b6a2aca5fb06ca1b1d70008413c228abeb3dfa5500",
+      "evidence_status": "Modeled - locked assumptions. The bound depends on the experiment in the paper.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "reading-62",
+        "zero"
+      ]
+    }
+  ],
+  "coverage_contract": {
+    "load_bearing_claim_ids": [
+      "reading-1",
+      "reading-2",
+      "reading-3",
+      "reading-4",
+      "reading-5",
+      "reading-6",
+      "reading-7",
+      "reading-8",
+      "reading-9",
+      "reading-10",
+      "reading-11",
+      "reading-12",
+      "reading-13",
+      "reading-14",
+      "reading-15",
+      "reading-16",
+      "reading-17",
+      "reading-18",
+      "reading-19",
+      "reading-20",
+      "reading-21",
+      "reading-22",
+      "reading-23",
+      "reading-24",
+      "reading-25",
+      "reading-26",
+      "reading-27",
+      "reading-28",
+      "reading-29",
+      "reading-30",
+      "reading-31",
+      "reading-32",
+      "reading-33",
+      "reading-34",
+      "reading-35",
+      "reading-36",
+      "reading-37",
+      "reading-38",
+      "reading-39",
+      "reading-40",
+      "reading-41",
+      "reading-42",
+      "reading-43",
+      "reading-44",
+      "reading-45",
+      "reading-46",
+      "reading-47",
+      "reading-48",
+      "reading-49",
+      "reading-50",
+      "reading-51",
+      "reading-52",
+      "reading-53",
+      "reading-54",
+      "reading-55",
+      "reading-56",
+      "reading-57",
+      "reading-58",
+      "reading-59",
+      "reading-60",
+      "reading-61",
+      "reading-62"
+    ],
+    "g9_inventory": {
+      "path": "records/inventory.json",
+      "sha256": "4da61284c995ebc85b0018ced10e5c7c40f790b2a57dcb9485a71a0b8c33f47b",
+      "source_sha256": "ace636bd251a7178b0943f3556ee0d1d7b3c6c81170aa52b4f115e7dbe2e9da3"
+    },
+    "structural_exclusions": [
+      {
+        "source_range": [
+          1,
+          52
+        ],
+        "reason": "Preamble, macros, title, and author block."
+      },
+      {
+        "source_range": [
+          1455,
+          1524
+        ],
+        "reason": "Reference list and document ending, retained in full in the interleaved edition."
+      }
+    ],
+    "declared_overlaps": []
+  },
+  "claim_contract": {
+    "global_nonclaims": [
+      {
+        "id": "Limit1",
+        "text": "The size minimum applies to the specified scalar rule and one positive width per entire polynomial."
+      },
+      {
+        "id": "Limit2",
+        "text": "The reliability bounds average over keys. The guarantee for an individual key remains open."
+      },
+      {
+        "id": "Limit3",
+        "text": "The experiment uses an independent uniform public matrix and independent short inputs. A concrete seed generator needs its own justification."
+      },
+      {
+        "id": "Limit4",
+        "text": "The directional crossing comparison uses a separate model with independent errors. Its ratios are for crossings in chosen directions."
+      },
+      {
+        "id": "Limit5",
+        "text": "The result concerns reliability of the specified variants. Attack cost, security proofs, and changes to the standard are separate questions."
+      },
+      {
+        "id": "Limit6",
+        "text": "The timing and instruction checks apply to selected builds and machines. They give no universal speed or leakage guarantee."
+      }
+    ],
+    "allowed_companion_only_numbers": [],
+    "claim_review": {
+      "status": "GREEN",
+      "reviewer_type": "model",
+      "reviewer": "Google Gemini Carbon (Antigravity), source-aware same-agent review",
+      "date": "2026-12-13",
+      "evidence_path": "records/semantics.txt",
+      "unrecorded_claims": []
+    }
+  },
+  "upstream_gates": {
+    "g9": {
+      "status": "GREEN",
+      "evidence_path": "records/ground.txt"
+    },
+    "g12": {
+      "status": "GREEN",
+      "manuscript_sha256": "2d9f0068bf3b1db3591f0c391fc9b6e041944e1eb3994b61c3c0de7c8a9a3fc5",
+      "evidence_path": "records/freeze.json"
+    }
+  },
+  "education_contract": {
+    "audience": "Adult readers familiar with arithmetic and new to lattice codes",
+    "plain_language": {
+      "maximum_grade_level": 10,
+      "maximum_sentence_words": 25,
+      "jargon_registry": [
+        {
+          "term": "ciphertext",
+          "definition_literal": "A ciphertext is the string sent after the sender hides the data.",
+          "introduced_entry_key": "P01"
+        },
+        {
+          "term": "lattice",
+          "definition_literal": "A lattice is a regular grid of points.",
+          "introduced_entry_key": "P01"
+        },
+        {
+          "term": "pivot",
+          "definition_literal": "One such position serves as a pivot, meaning that its bin is left open while the other bins are fixed.",
+          "introduced_entry_key": "P42"
+        },
+        {
+          "term": "rounding error",
+          "definition_literal": "The difference is a rounding error.",
+          "introduced_entry_key": "P06"
+        },
+        {
+          "term": "conditional probability",
+          "definition_literal": "Conditional probability asks how often an event occurs among the cases left after a fact is known.",
+          "introduced_entry_key": "P06"
+        },
+        {
+          "term": "intersection",
+          "definition_literal": "An intersection means both tests succeed on the same draw.",
+          "introduced_entry_key": "P31"
+        }
+      ],
+      "model_review": {
+        "status": "GREEN",
+        "reviewer_type": "model",
+        "reviewer": "Google Gemini Carbon (Antigravity), source-aware same-agent review",
+        "date": "2026-12-13",
+        "evidence_path": "records/clarity-accessibility.txt",
+        "undefined_jargon": []
+      }
+    },
+    "package_claim": "MULTIMODAL",
+    "claimed_modalities": [
+      "DOCUMENT",
+      "DECK",
+      "ONE_PAGER",
+      "INTERACTIVE"
+    ],
+    "summary_coverage_ids": [
+      "scalarminimum",
+      "bytesaving",
+      "scalarfeasible",
+      "primary",
+      "offset",
+      "U",
+      "measurements"
+    ],
+    "modalities": [
+      {
+        "id": "BOOK",
+        "kind": "DOCUMENT",
+        "artifact_path": "teaching/E8_QC14_Companion.pdf",
+        "source_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "coverage_ids": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "reading-4",
+          "reading-5",
+          "reading-6",
+          "reading-7",
+          "reading-8",
+          "reading-9",
+          "reading-10",
+          "reading-11",
+          "reading-12",
+          "reading-13",
+          "reading-14",
+          "reading-15",
+          "reading-16",
+          "reading-17",
+          "reading-18",
+          "reading-19",
+          "reading-20",
+          "reading-21",
+          "reading-22",
+          "reading-23",
+          "reading-24",
+          "reading-25",
+          "reading-26",
+          "reading-27",
+          "reading-28",
+          "reading-29",
+          "reading-30",
+          "reading-31",
+          "reading-32",
+          "reading-33",
+          "reading-34",
+          "reading-35",
+          "reading-36",
+          "reading-37",
+          "reading-38",
+          "reading-39",
+          "reading-40",
+          "reading-41",
+          "reading-42",
+          "reading-43",
+          "reading-44",
+          "reading-45",
+          "reading-46",
+          "reading-47",
+          "reading-48",
+          "reading-49",
+          "reading-50",
+          "reading-51",
+          "reading-52",
+          "reading-53",
+          "reading-54",
+          "reading-55",
+          "reading-56",
+          "reading-57",
+          "reading-58",
+          "reading-59",
+          "reading-60",
+          "reading-61",
+          "reading-62",
+          "A",
+          "B",
+          "G",
+          "H",
+          "U",
+          "arithmetic",
+          "baseline",
+          "bytesaving",
+          "code",
+          "delete",
+          "density",
+          "errors",
+          "faces",
+          "fullB",
+          "group",
+          "implementation",
+          "measurements",
+          "offset",
+          "primary",
+          "regular",
+          "scalar",
+          "scalarallocation",
+          "scalarcoarse",
+          "scalarfeasible",
+          "scalarfine",
+          "scalarjoint",
+          "scalarminimum",
+          "scalarpair",
+          "scalartilt",
+          "secondary",
+          "shift",
+          "smoothing",
+          "terms",
+          "timing",
+          "zero"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "records/semantics.txt"
+        }
+      },
+      {
+        "id": "SLIDES",
+        "kind": "DECK",
+        "artifact_path": "teaching/E8_QC14_Slides.pdf",
+        "source_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "coverage_ids": [
+          "scalarminimum",
+          "bytesaving",
+          "scalarfeasible",
+          "primary",
+          "offset",
+          "U",
+          "measurements"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "records/semantics.txt"
+        }
+      },
+      {
+        "id": "CARD",
+        "kind": "ONE_PAGER",
+        "artifact_path": "teaching/E8_QC14_One_Pager.pdf",
+        "source_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "coverage_ids": [
+          "scalarminimum",
+          "bytesaving",
+          "scalarfeasible",
+          "primary",
+          "offset",
+          "U",
+          "measurements"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "records/semantics.txt"
+        }
+      },
+      {
+        "id": "STUDIO",
+        "kind": "INTERACTIVE",
+        "artifact_path": "teaching/E8_QC14_Interactive_Lab.html",
+        "source_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "coverage_ids": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "reading-4",
+          "reading-5",
+          "reading-6",
+          "reading-7",
+          "reading-8",
+          "reading-9",
+          "reading-10",
+          "reading-11",
+          "reading-12",
+          "reading-13",
+          "reading-14",
+          "reading-15",
+          "reading-16",
+          "reading-17",
+          "reading-18",
+          "reading-19",
+          "reading-20",
+          "reading-21",
+          "reading-22",
+          "reading-23",
+          "reading-24",
+          "reading-25",
+          "reading-26",
+          "reading-27",
+          "reading-28",
+          "reading-29",
+          "reading-30",
+          "reading-31",
+          "reading-32",
+          "reading-33",
+          "reading-34",
+          "reading-35",
+          "reading-36",
+          "reading-37",
+          "reading-38",
+          "reading-39",
+          "reading-40",
+          "reading-41",
+          "reading-42",
+          "reading-43",
+          "reading-44",
+          "reading-45",
+          "reading-46",
+          "reading-47",
+          "reading-48",
+          "reading-49",
+          "reading-50",
+          "reading-51",
+          "reading-52",
+          "reading-53",
+          "reading-54",
+          "reading-55",
+          "reading-56",
+          "reading-57",
+          "reading-58",
+          "reading-59",
+          "reading-60",
+          "reading-61",
+          "reading-62",
+          "A",
+          "B",
+          "G",
+          "H",
+          "U",
+          "arithmetic",
+          "baseline",
+          "bytesaving",
+          "code",
+          "delete",
+          "density",
+          "errors",
+          "faces",
+          "fullB",
+          "group",
+          "implementation",
+          "measurements",
+          "offset",
+          "primary",
+          "regular",
+          "scalar",
+          "scalarallocation",
+          "scalarcoarse",
+          "scalarfeasible",
+          "scalarfine",
+          "scalarjoint",
+          "scalarminimum",
+          "scalarpair",
+          "scalartilt",
+          "secondary",
+          "shift",
+          "smoothing",
+          "terms",
+          "timing",
+          "zero"
+        ],
+        "semantic_equivalence": {
+          "status": "GREEN",
+          "evidence_path": "records/semantics.txt"
+        },
+        "practice_feedback": {
+          "records_attempt": true,
+          "reports_correctness": true,
+          "explains_answer": true,
+          "supports_retry": true,
+          "evidence_path": "records/interactive-dom-qa.json"
+        }
+      }
+    ]
+  },
+  "transfer_assessment": {
+    "assessment_version": "QC14 multimodal studio",
+    "assessment_sha256": "48fc58a915ad8423ef993adc488e2dd34c19277f0601ee9eccd4ececeb7144c1",
+    "items": [
+      {
+        "id": "T01",
+        "kind": "CORE",
+        "prompt": "Which length is the minimum for the specified scalar family, and what length does the E8 construction attain?",
+        "answer_key": "The scalar minimum is 1,088 bytes. The lattice construction meets the same target at 992 bytes. The reduction is 96 bytes.",
+        "coverage_ids": [
+          "reading-3",
+          "reading-4"
+        ]
+      },
+      {
+        "id": "T02",
+        "kind": "CORE",
+        "prompt": "Why does a proof of the scalar minimum need both an upper and a lower probability bound?",
+        "answer_key": "A lower bound above the target excludes shorter scalar allocations. An upper bound below the target admits the specified allocation at 1,088 bytes.",
+        "coverage_ids": [
+          "reading-3",
+          "reading-44"
+        ]
+      },
+      {
+        "id": "T03",
+        "kind": "CORE",
+        "prompt": "Why keep the first rounding error fixed while bounding the last input?",
+        "answer_key": "The two rounds use a common public calculation. Conditioning on the first residual restricts the possible last inputs. The proof needs a comparison inside those restricted groups.",
+        "coverage_ids": [
+          "reading-5",
+          "reading-36"
+        ]
+      },
+      {
+        "id": "T04",
+        "kind": "CORE",
+        "prompt": "Why subtract pairwise overlap in a message-level lower bound?",
+        "answer_key": "Two bit errors can occur on the same draw. Adding single-event floors can double count draws. Subtracting a ceiling on every pairwise overlap makes a valid lower bound.",
+        "coverage_ids": [
+          "reading-40"
+        ]
+      },
+      {
+        "id": "T05",
+        "kind": "BOUNDARY",
+        "prompt": "Does the scalar minimum cover arbitrary different widths at every position within one polynomial?",
+        "answer_key": "The family uses one positive width per whole polynomial. Varying widths within a polynomial lies outside it.",
+        "coverage_ids": [
+          "reading-2",
+          "reading-3"
+        ]
+      },
+      {
+        "id": "T06",
+        "kind": "BOUNDARY",
+        "prompt": "Can a key chosen after the experiment be guaranteed to satisfy the average failure bound by itself?",
+        "answer_key": "The theorem averages over keys. It also bounds the average after taking a worst message at each key. Neither is a bound for a chosen individual key.",
+        "coverage_ids": [
+          "reading-1",
+          "reading-3",
+          "reading-4"
+        ]
+      },
+      {
+        "id": "T07",
+        "kind": "BOUNDARY",
+        "prompt": "Does the size result supply the failure probability of a specific seed generator or prove resistance to attack?",
+        "answer_key": "The result assumes a uniform public matrix and independent short inputs. A generator or attack claim requires separate evidence.",
+        "coverage_ids": [
+          "reading-15",
+          "reading-48"
+        ]
+      },
+      {
+        "id": "T08",
+        "kind": "BOUNDARY",
+        "prompt": "Does the ratio above sixty thousand compare full messages in the deterministic 992-byte experiment?",
+        "answer_key": "It concerns directional crossings for each byte in the separate independent-error model at 1,088 bytes. The events and input law differ.",
+        "coverage_ids": [
+          "reading-7",
+          "reading-19"
+        ]
+      },
+      {
+        "id": "T09",
+        "kind": "TRANSFER",
+        "prompt": "Four positive widths sum to at most 6 in a toy family. How many ordered tuples are there?",
+        "answer_key": "Choose four positions out of the six available partial sums. The number is 15. Each choice has one unique width tuple.",
+        "coverage_ids": [
+          "reading-45"
+        ]
+      },
+      {
+        "id": "T10",
+        "kind": "TRANSFER",
+        "prompt": "Two possible errors have floors of 0.04 and 0.03. Their intersection has mass at most 0.01. What floor follows for any error?",
+        "answer_key": "At least 0.06. Add the two floors to get 0.07 and subtract the upper bound on overlap.",
+        "coverage_ids": [
+          "reading-40"
+        ]
+      },
+      {
+        "id": "T11",
+        "kind": "TRANSFER",
+        "prompt": "A proposed device needs a failure rate at most 0.005. One design has a ceiling of 0.004. Another has a ceiling of 0.006. Which designs clear or miss the target on this evidence?",
+        "answer_key": "The first clears it. The second is undecided. A ceiling above the target is compatible with true rates on both sides. To establish a miss, prove a floor above the target.",
+        "coverage_ids": [
+          "reading-4",
+          "reading-3"
+        ]
+      },
+      {
+        "id": "T12",
+        "kind": "TRANSFER",
+        "prompt": "A rounded-down mass table keeps 960 of 1,000 units and puts 15 in a chosen tail. How large can the true tail be using only that information?",
+        "answer_key": "It is at most 55 per thousand. Add all 40 unallocated units to the 15 retained tail units. Its floor is 15 per thousand.",
+        "coverage_ids": [
+          "reading-55",
+          "reading-45"
+        ]
+      }
+    ],
+    "thresholds": {
+      "overall": {
+        "minimum": 10,
+        "possible": 12
+      },
+      "boundary": {
+        "minimum": 4,
+        "possible": 4
+      },
+      "transfer": {
+        "minimum": 3,
+        "possible": 4
+      },
+      "one_sentence": {
+        "minimum": 4,
+        "possible": 4
+      }
+    },
+    "one_sentence_rubric": [
+      {
+        "id": "CLAIM",
+        "criterion": "Give the 1,088-byte scalar minimum and the attained 992-byte lattice length."
+      },
+      {
+        "id": "EVIDENCE",
+        "criterion": "Name deterministic rounding and the common input law."
+      },
+      {
+        "id": "BOUNDARY",
+        "criterion": "Keep the scalar width family and the average over keys explicit."
+      },
+      {
+        "id": "TRANSFER",
+        "criterion": "Explain that a new design with a different scope needs its own bounds."
+      }
+    ],
+    "results": {
+      "item_scores": {
+        "T01": 1,
+        "T02": 1,
+        "T03": 1,
+        "T04": 1,
+        "T05": 1,
+        "T06": 1,
+        "T07": 1,
+        "T08": 1,
+        "T09": 1,
+        "T10": 1,
+        "T11": 1,
+        "T12": 1
+      },
+      "one_sentence_scores": {
+        "CLAIM": 1,
+        "EVIDENCE": 1,
+        "BOUNDARY": 1,
+        "TRANSFER": 1
+      }
+    },
+    "model_verdict": {
+      "status": "GREEN",
+      "reviewer_type": "model",
+      "reviewer": "Google Gemini Carbon (Antigravity), source-aware same-agent review",
+      "date": "2026-12-13",
+      "evidence_path": "records/transfer.json"
+    }
+  },
+  "shipping": {
+    "status": "SHIPPED",
+    "artifacts": [
+      {
+        "path": "teaching/E8_QC14_Companion.md",
+        "kind": "MARKDOWN",
+        "sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Canonical Markdown is an editable text alternative."
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Study_Guide.md",
+        "kind": "MARKDOWN",
+        "sha256": "48cbfc23decc40f60a183e03fe178d30b0f91085de94309e6092ab072d450848",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Canonical Markdown is an editable text alternative."
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Companion.pdf",
+        "kind": "PDF",
+        "sha256": "f8200aff5e8e833bb552d050a01ac4562e6fd97e37a8b3fb2dda7c159052a9f4",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/visual-review.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Companion_Interleaved.pdf",
+        "kind": "PDF",
+        "sha256": "77bb589574847b45ed1a6ce8100419aa6cc2d64a1f679782ef3252805c18924f",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/visual-review.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Study_Guide.pdf",
+        "kind": "PDF",
+        "sha256": "fe39547778560041ae254e16fc1761d85620a8f7b552645a1b8ac225cb8a0f09",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/visual-review.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Slides.pdf",
+        "kind": "PDF",
+        "sha256": "8cc7e821d9a4bed3fb4106fb785e66536c1a683f594da6948f78c031248b9b2c",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/visual-review.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_One_Pager.pdf",
+        "kind": "PDF",
+        "sha256": "46b15b3d33fd776591f72efb0f62bb9a1849c05250e174184b4023961e85ee20",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/visual-review.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      },
+      {
+        "path": "teaching/E8_QC14_Interactive_Lab.html",
+        "kind": "HTML",
+        "sha256": "14308b8c73e5c12e483c1c500d479dd6050a73588eeaf2469a4d3362d8dea6a7",
+        "generated_from_companion_sha256": "1540e23f76ee1270a0b090d7f7f3f2e769435714539f7635069533d52a99c6a3",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/depth.json"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/interactive-dom-qa.json"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "records/clarity-accessibility.txt"
+        }
+      }
+    ]
+  }
+}
