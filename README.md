@@ -37,3 +37,7 @@ The supplement README lists the tested platform and requirements.
 ## AI disclosure
 
 Section 13 of the manuscript names the AI tools used and what they assisted with. The author is responsible for the work.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
