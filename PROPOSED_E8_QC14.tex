@@ -1,0 +1,1524 @@
+% Patrick Iben. Self-contained article. Compile with pdfLaTeX three times.
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\DoNotLoadEpstopdf}{} % The figure is native TikZ.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype,booktabs,array,tikz,needspace}
+\usepackage[left=1.08in,right=1.08in,top=1.04in,bottom=1.04in,footskip=28pt]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{allbordercolors={0 0 0},pdfborder={0 0 0},pdfauthor={Patrick Iben},pdftitle={Minimum scalar ciphertext length and E8 compression},pdfsubject={A length converse under deterministic rounding and an E8 construction in an ML-KEM model},pdfkeywords={E8 lattice, deterministic rounding, ciphertext compression, decoding errors}}
+\pdftrailerid{}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\refsec}[1]{Section~\ref{sec:#1}}
+\newcommand{\ap}[1]{Appendix~\ref{sec:#1}}
+\newcommand{\tbl}[2]{\small
+  \refstepcounter{table}\label{#1}\textbf{Table \thetable.}\enspace#2\par\smallskip}
+\newenvironment{grid}{\centering\small\renewcommand{\arraystretch}{1.13}}{\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}\newcommand{\pr}{\mathbb P}\newcommand{\bd}{\operatorname{CBD}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\T}{^{\mathrm T}}\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\textrm{\small #1}}
+
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\comp}{\operatorname{Comp}}\newcommand{\decomp}{\operatorname{Decomp}}
+\newcommand{\Enc}{\operatorname{Enc}}
+
+\newcommand{\dS}{d_2}\newcommand{\dD}{d_5}\newcommand{\dA}{d_3}
+\newcommand{\ps}{p_2}
+\newcommand{\df}{\mathrm{DFR}}\newcommand{\U}{\mathrm U}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\begin{document}
+\pdfbookmark[0]{Minimum scalar ciphertext length and E8 compression}{opening}
+\begin{center}
+{\LARGE\bfseries Minimum scalar ciphertext length\\and E8 compression\par}
+\vspace{9pt}
+{\large Patrick Iben\par}
+\smallskip
+Independent researcher\\
+\href{mailto:patrickiben@gmail.com}{patrickiben@gmail.com}
+\end{center}
+\begin{abstract}
+We determine the minimum ciphertext length for coefficientwise scalar
+decoding at a decryption failure target of \(2^{-128}\) in a rank-three
+variant of the Module-Lattice-Based Key-Encapsulation Mechanism.
+The model uses an independent uniform public matrix, independent centered
+binomial coefficients, and deterministic compression with a positive
+integer width for each polynomial. For every fixed message, averaged
+over keys and encryption randomness, all 40,920 scalar width
+allocations through 1,056 bytes exceed the target. The usual scalar
+widths at 1,088 bytes give failure probability below \(2^{-144}\).
+A stride-32 \(E_8\) encoding gives failure probability below
+\(2^{-130.94}\) at 992 bytes under the same law, a saving of 96 bytes from
+the scalar minimum. The proof conditions on the first compression error,
+controls the resulting input law of the second compressor, and bounds
+the overlap of bit errors where a single-coordinate bound is insufficient.
+In a separate model with independent compression errors, the crossing
+probabilities of two geometrically equivalent decoding directions differ
+by a factor greater than 60,000 for every encoded byte.
+\end{abstract}
+\noindent{\small\textbf{Index terms.} \(E_8\) lattice, deterministic rounding, ciphertext compression, decoding errors.}\par
+\noindent{\small\textbf{Substantial artificial intelligence contribution.} See \refsec{discussion} for the author statement.}
+\section{Introduction}\label{sec:1}
+Can redistributing compression bits let a scalar decoder meet the same
+reliability target as a lattice decoder at a shorter ciphertext length?
+We answer this question for rank three of the Module-Lattice-Based
+Key-Encapsulation Mechanism (ML-KEM) using the rounding maps of Federal
+Information Processing Standard (FIPS) 203~\cite{nist}. In the
+uniform-matrix experiment of \refsec{4}, the quantity of interest is
+the probability that any bit in a fixed 256-bit message changes,
+averaged over keys and fresh encryption randomness.
+
+Allow the three polynomials of \(u\) to have separate widths
+\(\mathbf d_u=(d_{u,1},d_{u,2},d_{u,3})\), and the polynomial \(v\) to have width \(d_v\).
+All four widths are positive integers, each fixed across a polynomial. Write the allocation as \((d_{u,1},d_{u,2},d_{u,3};d_v)\).
+The ciphertext uses \(32(d_{u,1}+d_{u,2}+d_{u,3}+d_v)\) bytes. The scalar encoder
+stores one bit per coefficient. Our alternative stores one byte in
+each block of eight coefficients spaced 32 positions apart and
+decodes by finding a closest point of a scaled \(E_8\) lattice.
+
+\begin{theorem}[Minimum ciphertext length for the scalar rule]\label{thm:scalar-minimum}
+In the rank-three uniform-matrix experiment of \refsec{4} with
+\(q=3329\) and independent centered binomial coefficients of parameter
+two, let \(P_{\rm sc}^{\rm U}(\mu\mid d_{u,1},d_{u,2},d_{u,3};d_v)\) be the probability of any
+decoding error for a fixed 256-bit message \(\mu\), averaged over keys and
+fresh encryption randomness. For the scalar encoder, decoder, and
+deterministic rounding maps in \refsec{scalar-size}, the following
+inequalities hold:
+\begin{align}
+ P_{\rm sc}^{\rm U}(\mu\mid d_{u,1},d_{u,2},d_{u,3};d_v)
+   &> \tfrac32\cdot 2^{-128} && \text{if } d_{u,1}+d_{u,2}+d_{u,3}+d_v\le33,\\
+ P_{\rm sc}^{\rm U}(\mu\mid 10,10,10;4)&<2^{-144}. &&
+\end{align}
+Thus the minimum length meeting \(2^{-128}\) in this scalar family is
+1,088 bytes. The same bounds hold for the expectation, over keys,
+of the maximum conditional failure probability over messages.
+\end{theorem}
+
+\begin{theorem}[Deterministic compression at 992 bytes]\label{thm:primary}
+Under the same law, at allocation \((9,9,9;4)\), the stride-32
+\(E_8\) encoder and decoder of \refsec{2} and the scalar rule satisfy
+\begin{equation}\label{primary}
+ P_{E_8}^{\U}(\mu)\le 557670164\cdot 2^{-160}<2^{-130.94}
+ <2^{-128}<2^{-97}<P_{\mathrm{sc}}^{\U}(\mu).
+\end{equation}
+The same inequalities hold if we maximize the conditional failure
+probability over messages for each key before averaging over keys.
+\end{theorem}
+
+The two theorems establish a 96-byte reduction from the minimum for the
+specified scalar family at the \(2^{-128}\) target. They compare certified
+bounds with a common threshold. They leave the exact failure probability
+of either encoding open. The minimum allows designers to exclude
+all smaller whole-polynomial width allocations for scalar decoding
+at this target. The 992-byte configuration and the modified
+encoder are outside the FIPS 203 specification.
+
+\begin{table}[!htbp]
+\tbl{tab:size-opening}{The rank-three deterministic comparison. The allocation counts at each scalar budget are cumulative. We round each displayed multiple of the target downward.}
+\begin{grid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Encoding & Budget or allocation & Bytes & Certified comparison\\
+\midrule
+Scalar & All 31,465 allocations & \(\le992\) & \(>10.71\cdot 2^{-128}\)\\
+Scalar & All 35,960 allocations & \(\le1{,}024\) & \(>10.71\cdot 2^{-128}\)\\
+Scalar & All 40,920 allocations & \(\le1{,}056\) & \(>1.5657\cdot 2^{-128}\)\\
+Scalar & \((10,10,10;4)\) & \(1{,}088\) & \(<2^{-144}\)\\
+\(E_8\) & \((9,9,9;4)\) & \(992\) & \(<2^{-130.94}\)\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+Table~\ref{tab:size-opening} gives the cumulative width counts and the
+certified comparisons at each length.
+
+\subt{Unequal polynomial widths and dependent rounding}
+Paiva et al.\ studied distinct widths across the polynomials of \(u\)
+and identified \((10,10,9;4)\) as a 1,056-byte allocation in their
+comparison with a two-dimensional decoder~\cite[\S6.3 and Fig.~8]{paivapre}.
+That comparison does not establish a deterministic lower bound for
+every allocation of whole-polynomial widths under the scalar rule.
+We include this allocation and its permutations in the scalar lower
+bound. It gives the smallest certified lower bound in our scan through
+1,056 bytes. The result concerns the scalar decoder under the law of
+this paper. The two-dimensional decoder defines a different error event.
+
+Both compressors see values derived from the same matrix product.
+Conditioning on the first rounding error restricts the inputs to the
+second compressor. Barbosa et al.~\cite{barbosa} separated the
+independent-rounding heuristic from bounds provable under module learning
+with errors, and later analyses treated compression dependencies directly
+for scalar decoding at standard widths~\cite{qb,duriez,stehle}.
+The minimum-length proof needs lower bounds at shorter widths. For
+fine first compression, we derive the terminal-input density after
+conditioning, and charge a joint tail for those inputs where the
+public-matrix product loses uniformity. For coarse first compression,
+we retain uniform variability inside the rounding cells. Where the
+marginal bound is too small, we use a two-coordinate upper bound and
+the second-order inclusion-exclusion inequality.
+Section~\ref{sec:scalar-size} gives the scalar argument. The proof for
+\(E_8\) in \refsec{10} controls up to eight terminal coordinates at once.
+
+\subt{Two models for comparison}
+Model B draws each compression error independently from its distribution
+at a uniform input. At rank three and 992 bytes it gives
+\(2^{-136.95}<2^{-128}<2^{-95.60}\), with the outer numbers bounding
+lattice failure from above and scalar failure from below. Model A
+retains the first independent error and bounds the magnitude of the
+last. Its lattice upper bound is \(2^{-108.27}\).
+Table~\ref{tab:global} gives ten settings for these models. Theorems
+\ref{thm:scalar-minimum} and \ref{thm:primary} use deterministic rounding.
+
+
+\subt{Why a lattice symmetry can change the probability}
+The exceptional geometry of \(E_8\) gives us a way to test a computational assumption. If a symmetry maps one decoding boundary to another, can we reuse the first crossing probability? For isotropic Gaussian noise the answer is yes. The polynomial products in ML-KEM can give equal-length projections different fourth moments. The following Model B example fixes the rank at three and uses widths \((10,4)\), giving 1,088 bytes.
+
+Let \(w\) be the eight noise coefficients of one block before the rounding error of the encoded byte is added. Two opposite faces share a normal direction \(d\), twice a root of \(E_8\). A \emph{sparse} direction has two entries of magnitude two and six zeros. A \emph{dense} direction has eight entries of magnitude one. Both have squared length eight. We compare the probability that \(|\ip{d}{w}|\) reaches a common cutoff. The sparse projection is even, and 3328 is its first possible value at or above the rounding-adjusted threshold 3327 (\refsec{2}). Table~\ref{tab:opening} uses this cutoff for both types. Its subscripts identify the corresponding classes of polynomial directions in \refsec{7}.
+\begin{table}[!htbp]
+\tbl{tab:opening}{Three projections in Model B at the same cutoff, with \(k=3\) and \((d_u,d_v)=(10,4)\). The last column gives base-two logarithms rounded to the nearest hundredth.}
+\begin{grid}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Direction & Doubled root \(d\) & \(\log_2\pr\{|\ip{d}{w}|\ge3328\}\)\\
+\midrule
+Sparse \(\dS\) & \((0,0,0,2,0,0,0,-2)\) & \(-331.19\)\\
+Dense \(\dA\) & \((1,-1,-1,-1,-1,-1,-1,1)\) & \(-261.07\)\\
+Dense \(\dD\) & \((1,-1,-1,-1,1,1,1,-1)\) & \(-245.07\)\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+Changing four signs from \(\dA\) to \(\dD\) multiplies the tail probability by about 65,450. In Joyce's construction~\cite[\S2.1, Eq.~(10)]{joyce}, the first involution has this linear part when written in the coordinates of the \(a=1/300\) manuscript~\cite[Eq.~(1.1)]{iben}. A second isometry of the flat \(G_2\) form relates \(\dS\) and \(\dD\) (Figure~\ref{fig:maps}). Including the rounding offset of each fixed byte still gives a factor greater than 60,000 between the two dense directions, averaged over keys, under either convention for counting a tie.
+
+In Model B at these widths and rank, using the sparse probability from Table~\ref{tab:opening} for every face pair would underestimate message failure by a factor exceeding \(2^{73}\), even after summing over all 32 blocks and 120 pairs. This hypothetical substitution illustrates why a reduction by symmetry must control the noise law as well as the geometry. We attribute it to none of the cited authors.
+
+\subt{Prior work on directional errors}
+Saliba, Luzzi, and Ling~\cite{saliba} used stride 32 in lattice reconciliation. Saliba~\cite[Remark C.1 and \S C.2.2]{thesis} noted that the projection law varies among sparse vectors and evaluated the 112 sparse and 128 dense directions separately. Paiva et al.~\cite[Algorithm~3, p.~155]{paiva} studied projected neighbors in four dimensions. Liu and Sakzad developed lattice codes for Kyber~\cite{liu,packed}. At rank four they evaluated a bound for an eight-dimensional code by averaging directional sums over codewords~\cite[Eq.~(5) and Table II]{mtd}. The quaternary code is the same before scaling. The two scaling rules differ by one on selected coordinates (\refsec{2}). A change of one can move a cutoff across a value of positive probability.
+
+The \(E_8\) calculation reuses the affine sign data and the flat
+three-form from the \(a=1/300\) Joyce-manifold construction
+\cite[Eqs.~(1.1) and (2.1)]{iben}. These data select directions related
+by an explicit isometry. Bobev, Fischbacher, and Pilch~\cite[p.~20]{bobev} matched their seven-field superpotential to the Hamming code on the Fano plane and noted in the journal text that adjoining a parity bit gives the length-eight extended Hamming construction of the \(E_8\) lattice~\cite{sphere}. Signed symmetries of the Fano plane~\cite{fano} give one orbit of 56 opposite pairs meeting all six classes of the polynomial calculation. The argument needs only these flat data and is independent of the resolution parameter.
+
+\subt{From a symmetry to a verifiable probability bound}
+For the deterministic comparison, readers can go from the face inequalities in \refsec{2} to the laws in Sections~\ref{sec:4} and~\ref{sec:5}, then to the class estimates and scalar count in Sections~\ref{sec:7}--\ref{sec:9}. Section~\ref{sec:10} proves the comparison at 992 bytes. Section~\ref{sec:scalar-size} ranges over all scalar allocations through 1,056 bytes and proves that 1,088 bytes suffice. The symmetry calculation in \refsec{3} and the directional comparison in \refsec{6} explain why we distinguish directions when constructing a bound~\cite{danvers,fang}. Section~\ref{sec:implementation} describes the integer decoder and the limits of its implementation checks.
+
+\section{Encoding a byte and testing a pair of faces}\label{sec:2}
+Put \(q=3329\), \(D_8=\{x\in\Z^8:\sum_i x_i\equiv0\pmod2\}\) and
+\[
+ E_8=D_8\cup\bigl(D_8+\tfrac12\mathbf1\bigr),\qquad \Lambda=(q/2)E_8 .
+\]
+We work modulo \(q\Z^8\). The decoder finds a closest point in \(\Lambda\) and returns its class modulo \(q\Z^8\) \cite{cs}. Translating the input by \(q\Z^8\) leaves the set of closest classes unchanged. Use any fixed rule on ties. Our bounds allow every such rule.
+
+\subt{The message map}
+Write the bits of byte \(m\) as \(b_0,\ldots,b_7\), least significant first. The translate bit is \(t=b_7\) and the even binary word is \(\xi=(b_0,\ldots,b_6,b_0\oplus\cdots\oplus b_6)\). The two choices of \(t\) and the 128 choices of \(\xi\) exhaust \(E_8/2\Z^8\). Round the lattice point coordinatewise with upward half ties.
+\begin{equation}\label{encoder}
+ c_m=\xi+\tfrac{t}{2}\mathbf1,\qquad
+ \Enc(m)=\left\lfloor\tfrac q2c_m+\tfrac12\mathbf1\right\rfloor
+       =1665\xi+832t\mathbf1,\qquad \rho_m=\Enc(m)-\tfrac q2c_m .
+\end{equation}
+Thus \(4\rho_m=2\xi-t\mathbf1\). In our coordinates, \(2E_8=2D_8\cup(2D_8+\mathbf1)\). Its reduction modulo four consists of the 256 words \(h=2\xi+t\mathbf1\). This is precisely the code in Liu and Sakzad~\cite[Theorem 2]{mtd} before scaling. Their Corollary~2 gives \(832h\). Rounding in \eqref{encoder} gives \(832h+\xi\). The difference of one in each selected coordinate changes the crossing tests below.
+
+A message \(\mu\) consists of 32 bytes. Place coordinate \(j\) of byte number \(b\) at index \(b+32j\) in a polynomial, for \(0\le b<32\) and \(0\le j<8\). This stores 256 bits in 256 coefficients. Both parties must use the modified map even when the ciphertext has a standard byte length.
+
+\subt{The two kinds of faces}
+A root \(v_\ast\) has squared length two. There are 112 sparse roots with two entries \(\pm1\) and 128 dense roots with all entries \(\pm1/2\) and an even number of minus signs. By \ap{A}, the transmitted lattice point is uniquely closest if
+\begin{equation}\label{slab}
+ |\ip{d}{w+\rho_m}|<q \quad\text{for each of the 120 pairs } \{\pm d\},\qquad d=2v_\ast .
+\end{equation}
+The sum of the absolute coordinate contributions bounds \(|\ip{d}{\rho_m}|\) by two for sparse directions and four for dense directions. Byte 127 has \(\xi=\mathbf1\) and \(t=0\), so either maximum is attained when all nonzero entries of the direction are positive. Table~\ref{tab:cut} uses these maxima over each type.
+
+\begin{table}[!htbp]
+\tbl{tab:cut}{Cutoffs for the integer statistic \(|\ip{d}{w}|\). A value below \(T\) passes the test for every byte. A value at least \(L\) puts the residual strictly beyond a face.}
+\begin{grid}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Doubled root & Rounding allowance & \(T\) & \(L\)\\ \midrule
+Two entries \(\pm2\) & 2 & 3328 & 3332\\
+Eight entries \(\pm1\) & 4 & 3325 & 3334\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+For the sparse type the projection is even. Thus the first possible value at least \(q-2\) is 3328, and the first strictly above \(q+2\) is 3332. For the dense type use \(q-4\) and \(q+4+1\). Zero noise always decodes correctly. The lower bound in \refsec{8} also accounts for translations by \(q\Z^8\).
+
+\section{Two symmetries from the flat three-form}\label{sec:3}
+Index the seven axes by the nonzero vectors of \(\F_2^3\), read as binary integers \(1,\ldots,7\). The signed reversal \(y=(x_7,x_6,x_5,x_4,x_3,x_2,-x_1)\) sends the
+coordinates used here to Joyce's coordinates
+\cite[Eq.~(1) and \S2.1, Eqs.~(10)--(12)]{joyce}.
+In the coordinates of \cite[Eqs.~(1.1) and (2.1)]{iben},
+the sign changes of the three involutions give the rows of
+\[
+ H=\begin{pmatrix}0&0&0&1&1&1&1\\0&1&1&0&0&1&1\\1&0&1&0&1&0&1\end{pmatrix}.
+\]
+Writing \(ijk\) for \(\dd x^i\wedge\dd x^j\wedge\dd x^k\), the flat form is
+\begin{equation}\label{phi}
+ \phi=123+145+167+246-257-347-356 .
+\end{equation}
+The unordered triples in \eqref{phi} are precisely those whose three columns sum to zero. Extend \(\ker H\) by placing its parity bit at coordinate zero. The resulting code \(\Hh\) consists of even subsets of \(\{0,\ldots,7\}\) whose binary labels sum to zero. Put
+\[
+ L_8=\{z\in\Z^8:z\bmod2\in\Hh\},\qquad
+ J=\operatorname{diag}(J_2,J_2,J_2,J_2),\quad J_2=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Pair the coordinates as \((0,1),(2,3),(4,5),(6,7)\). A vector with Construction A coordinates \(z\in L_8\) has decoder coordinates \(d=Jz\). The parity axis is the line through the coordinate vector \(\mathbf e_0\). Here \(J L_8=2E_8\) and \(J^2=2I\) by \ap{A}.
+
+\begin{theorem}\label{thm:sym}
+Two isometries of the infinite \(E_8\) lattice carry \(\dD\) to \(\dA\) and \(\dS\) to \(\dD\), respectively. In Construction A coordinates both fix the parity axis pointwise and preserve the signed flat three-form.
+\end{theorem}
+
+\begin{proof}
+Extend the first sign row by fixing coordinate zero. The map
+\[
+ \alpha=\operatorname{diag}(1,1,1,1,-1,-1,-1,-1)
+\]
+preserves \(\phi\) because every triple meets the flipped set evenly. It leaves every coordinate unchanged modulo two and therefore preserves \(L_8\). It also commutes with \(J\), so it acts by the same signs in decoder coordinates. In particular, \(\alpha\dD=\dA\).
+
+For the second map define \(S\mathbf e_i=s_i\mathbf e_{\pi(i)}\) on the coordinate basis by
+\[
+\begin{array}{c|rrrrrrrr}
+ i&0&1&2&3&4&5&6&7\\ \hline
+ \pi(i)&0&3&7&4&5&6&2&1\\
+ s_i&1&-1&1&-1&1&1&1&1
+\end{array}
+\]
+The permutation is linear over \(\F_2\), with images \(3,7,5\) of the labels \(1,2,4\). Signs disappear modulo two, so \(S L_8=L_8\). Evaluating \(\phi(S\mathbf e_i,S\mathbf e_j,S\mathbf e_k)\) in the order of \eqref{phi} gives \(+,+,+,+,-,-,-\). Linearity on labels takes nontriples to nontriples, proving \(S^*\phi=\phi\) on the seven-dimensional subspace.
+
+Now \(z_2=J\dS/2\) and \(z_5=J\dD/2\) are
+\[
+ (0,0,1,-1,0,0,-1,1),\qquad (0,1,-1,0,1,0,0,1).
+\]
+Their supports are the complements of \(145\) and \(356\) in the seven labels. Direct substitution gives \(Sz_2=z_5\). Since \(J/\sqrt2\) is orthogonal, \(JSJ/2\) is the required isometry.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth]
+\node[anchor=west] at (0,1.35) {Construction A};
+\node[anchor=west] at (0,0) {Decoder};
+\foreach \x/\i in {3.4/2,6.85/5,10.3/3}{
+\node (z\i) at (\x,1.35) {\(z_{\i}\)};
+\node (d\i) at (\x,0) {\(d_{\i}\)};
+\draw[->] (z\i) --node[right] {\(J\)} (d\i);
+}
+\draw[->] (z2)--node[above]{\(S\)}(z5);
+\draw[->] (z5)--node[above]{\(\alpha\)}(z3);
+\draw[->] (d2)--node[above]{\(JSJ/2\)}(d5);
+\draw[->] (d5)--node[above]{\(\alpha\)}(d3);
+\end{tikzpicture}
+\par\smallskip\small\refstepcounter{figure}\label{fig:maps}\textbf{Figure \thefigure.}\enspace Each column represents one direction in two coordinate systems, with \(z_i=Jd_i/2\). The horizontal arrows preserve length. Table~\ref{tab:opening} shows that they do not preserve the projected tail probability.\par
+\end{figure}
+
+The sign change \(\alpha\) preserves the message translations and permutes the 256 message classes (\ap{B}). The second map fails to preserve the translations \(q\Z^8\) identifying a message. In addition, no affine lift of \(S\) normalizes the original Joyce group. \ap{B} proves these assertions and counts the 56 pairs in the flat orbit. \ap{F} uses the same binary codes to compare Gaussian smoothing parameters. Neither calculation requires a resolved metric.
+
+\section{Noise and compression models}\label{sec:4}
+The polynomial ring is \(R_q=\F_q[X]/(X^{256}+1)\). Let \(A\in R_q^{k\times k}\) be the public matrix, \(s\) the secret, \(e\) the public error, and \(t_{\rm pk}=As+e\) the public vector. The ephemeral vector is \(r\) and the fresh errors are \(e_1,e_2\). The vectors \(s,e,r,e_1\) have \(k\) polynomial entries each, and \(e_2\) is one polynomial. In our idealized sampling experiment, all coefficients of these five random inputs are mutually independent. The centered binomial distribution \(\bd_\eta\) is the distribution of the sum of \(\eta\) independent fair bits minus an independent copy. Use \(\bd_{\eta_1}\) for \(s,e,r\), with \(\eta_1=3\) at \(k=2\) and \(\eta_1=2\) at \(k=3,4\). Use \(\bd_2\) for \(e_1,e_2\) throughout.
+
+The ciphertext components before compression are \(u=A\T r+e_1\) and \(v=t_{\rm pk}\T r+e_2+\Enc(\mu)\), where the encoder acts on the successive bytes. Their compression widths \(d_u,d_v\) count bits per coefficient. Write \(\Delta u,\Delta v\) for decompressed minus original values in centered residues. Subtracting the secret product cancels the matrix terms. An integer lift of the noise is
+\begin{equation}\label{noise}
+ w=w_{\rm pre}+\Delta v,\qquad
+ w_{\rm pre}=e\T r-s\T(e_1+\Delta u)+e_2 \quad\text{in }\Z[X]/(X^{256}+1).
+\end{equation}
+The projection uses this lift before coordinate reduction. For a width \(d'\), round to nearest with upward half ties as in \cite{nist}. This gives
+\[
+ \comp_{d'}(x)=\lfloor 2^{d'}x/q+1/2\rfloor\bmod 2^{d'},\quad
+ \decomp_{d'}(y)=\lfloor qy/2^{d'}+1/2\rfloor .
+\]
+Let \(H_{d'}\) be the distribution of \(\decomp_{d'}(\comp_{d'}(x))-x\) reduced to \([-1664,1664]\) for \(x\) uniform on \(0,\ldots,3328\). Enumerating these 3329 inputs determines every mass. Let \(D_v\) be the largest absolute error at width \(d_v\).
+
+\subt{Three distinct probability statements}
+\lead{Model A.}Replace each coefficient of \(\Delta u\) by an independent draw from \(H_{d_u}\), independent of all inputs and of the message. Bound \(\Delta v\) by \(D_v\) coordinatewise. The resulting upper bound covers arbitrary choices within that range, including dependence on the message.
+
+\lead{Model B.}Keep the \(\Delta u\) draws of Model A. Replace the magnitude bound on \(\Delta v\) by independent draws from \(H_{d_v}\) for its coefficients, independent of the message and all other inputs. Our directional comparisons use this model with \(k=3\) and \((d_u,d_v)=(10,4)\). Output coordinates of a product can still be dependent.
+
+\lead{Uniform matrix (U).}Draw \(A\) independently and uniformly and retain both deterministic compressors. We use the same idealized distribution of the short inputs for both encodings. The superscript \(\U\) in \eqref{primary} denotes this experiment. Section~\ref{sec:10} treats the reduced widths at rank three. Appendix~\ref{sec:H} gives a simpler lattice bound at several widths.
+
+\lead{Target.}For a full 32-byte message \(\mu\), let \(\widehat\mu\) be the decrypted message. We bound the decryption failure rate (DFR)
+\[
+ \df=\E_{\mathcal K}\max_\mu\pr(\widehat\mu\ne\mu\mid\mathcal K,\mu).
+\]
+Here \(\mathcal K\) contains all key-generation data, and the inner probability uses fresh encryption randomness. The maximum allows a different message for each key. Write \(f(\mathcal K,\mu)\) for the conditional probability in this display. For either decoder,
+\begin{equation*}
+ \E_{\mathcal K}\max_\mu f(\mathcal K,\mu)\ge
+ \max_\mu \E_{\mathcal K} f(\mathcal K,\mu).
+\end{equation*}
+An upper bound for the left side covers every fixed message. A lower bound on the failure probability of any one fixed message, averaged over keys, also bounds the left side from below.
+
+\lead{Example.}For the 1,088-byte example in Table~\ref{tab:opening}, \(k=3\) gives 96 terms of each product type. The two widths are \(d_u=10\) and \(d_v=4\). The two error histograms have supports \([-2,2]\) and \([-104,104]\), respectively. Neither compression error is sampled uniformly on its support.
+
+\section{The distribution of one projection}\label{sec:5}
+\lead{Block structure.}We use the conditioning argument of \cite[Appendix C]{thesis} with signed coefficients to retain the compression asymmetry. Put \(Y=X^{32}\) and \(S_8=\Z[Y]/(Y^8+1)\). A polynomial \(x\) of degree below 256 has a unique decomposition \(x=\sum_{j=0}^{31}X^jx^{(j)}(Y)\), where \(x^{(j)}_i=x_{j+32i}\). With \(\star\) denoting multiplication in \(S_8\), a single product contributes
+\begin{equation}\label{block}
+ (xy)^{(b)}=\sum_{j=0}^{31}Y^{\mathbf1_{\{j>b\}}}
+       x^{(j)}\star y^{((b-j)\bmod32)} .
+\end{equation}
+Indeed \(j+((b-j)\bmod32)\) is either \(b\) or \(b+32\). Each slice of each input occurs once. The products in \eqref{block} are independent for fixed \(b\) when the two inputs have independent coefficients. Different \(b\)'s reuse slices.
+
+The factor \(Y\) is a signed rotation of the first input. In each product of \eqref{noise} that input has independent symmetric coefficients. Putting the rotation on that factor preserves its law. Its symmetry also absorbs the minus sign of the secret product. These observations do not require a symmetric compression law.
+
+\subt{From eight coordinates to one integer}
+For fixed \(d\) and \(x\in S_8\), define \(a_j(x)=\ip{d}{Y^jx}\). Conditioning on \(x\) gives
+\[
+ \ip{d}{x\star y}=\sum_{j=0}^7 a_j(x)y_j .
+\]
+Write \(c_\# F\) for the law of \(cZ\) when \(Z\sim F\), and use \(*\) for convolution of scalar measures. For coefficient laws \(F,G\), set
+\begin{equation}\label{mix}
+ Z_d(F,G)=\sum_{x\in\Z^8}\Big(\prod_i F(x_i)\Big)
+      \mathop{*}_{j=0}^{7}\big(a_j(x)_\#G\big),\qquad
+ B_d(G)=\mathop{*}_{j=0}^7\big((d_j)_\#G\big).
+\end{equation}
+All measures have finite support. When \(a_j(x)=0\) and \(G\) is a probability law, the factor is the unit mass at zero. This property matters for compression errors because the upper measures used below can have mass greater than one.
+
+\begin{proposition}\label{prop:law}Let \(F=\bd_{\eta_1}\) and \(G=\bd_2\). In Model B, after averaging over keys and fresh encryption randomness, the law of \(\ip{d}{w^{(b)}}\) is
+\begin{equation}\label{law}
+ \nu_d=\big[Z_d(F,F)*Z_d(F,G*H_{d_u})\big]^{*32k}
+          *B_d(G)*B_d(H_{d_v}).
+\end{equation}
+Deleting the last factor gives the law for \(w_{\rm pre}\) in Model A.
+\end{proposition}
+\begin{proof}
+Each of the \(k\) module entries supplies 32 products of each kind by \eqref{block}. The two product families have disjoint inputs. The remaining vectors have independent coefficients and contribute the two \(B_d\) factors. Multiplication of their generating functions gives \eqref{law}. This calculation uses one direction at a time and requires no independence between projections of the same block.
+\end{proof}
+
+\section{Directional comparisons at fixed and shifted cutoffs}\label{sec:6}
+In Model B at rank \(k=3\) and widths \((10,4)\), define the two-sided tail \(p_i(t)=\pr\{|\ip{d_i}{w}|\ge t\}\) for a direction \(d_i\), starting with those in Table~\ref{tab:opening}. Table~\ref{tab:equal} compares the sparse and dense tails at the type cutoffs and at every common integer cutoff between them.
+\begin{theorem}\label{thm:ratio}
+At the common cutoff 3328 the two log ratios satisfy
+\begin{equation}\label{ratio}
+ \log_2\frac{p_5(3328)}{p_3(3328)}\in[15.998167,15.998168],\qquad
+ \log_2\frac{p_5(3328)}{p_2(3328)}\in[86.118029,86.118030].
+\end{equation}
+At the type cutoffs, \(\log_2[p_5(3325)/p_2(3328)]\) lies between \(86.550773\) and \(86.550774\). At every common cutoff \(t\in[3325,3328]\), \(\log_2[p_5(t)/p_2(t)]>85.999\).
+\end{theorem}
+
+\begin{table}[!htbp]
+\tbl{tab:equal}{Enclosures for \(\log_2[p_5(t_5)/p_2(t_2)]\). Each row compares one pair of tests.}
+\begin{grid}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Choice & Sparse cutoff & Dense cutoff & Lower & Upper\\ \midrule
+Type allowances & 3328 & 3325 & 86.550773 & 86.550774\\ \midrule
+Common & 3325 & 3325 & 86.143262 & 86.143263\\
+Common & 3326 & 3326 & 85.999043 & 85.999044\\
+Common & 3327 & 3327 & 86.262306 & 86.262307\\
+Common & 3328 & 3328 & 86.118029 & 86.118030\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+\begin{proof}
+Sum \eqref{law} over the integer tails as in \ap{E}. Divide the lower endpoint for the numerator by the upper endpoint for the denominator, and reverse the endpoints for the upper ratio. Since the projections take integer values, rounding a real cutoff up leaves the event unchanged. Because the sparse projection takes only even values, \(p_2(3325)=p_2(3326)\), while the dense tail decreases. The minimum in Table~\ref{tab:equal} occurs at 3326 and is strictly below 86.
+\end{proof}
+
+\subt{All 256 encoding offsets}
+A crossing depends on the actual transmitted byte. For \(\diamond\in\{>,\ge\}\) put \(p_i^\diamond(m)=\pr\{|\ip{d_i}{w+\rho_m}|\diamond q\}\). At the same rank and widths, the following intervals contain the log ratios for each fixed byte \(m\), averaged over keys and fresh encryption randomness.
+\begin{equation}\label{offset}
+ \begin{array}{lcc}
+ & \log_2(p_5^\diamond/p_3^\diamond) &\log_2(p_5^\diamond/p_2^\diamond)\\
+ \text{Strict crossing }(>) & [15.946881,\,16.062356]&[86.237115,\,86.433912]\\
+ \text{Crossing or tie }(\ge) & [15.929143,\,16.044564]&[86.163230,\,86.410077]
+ \end{array}
+\end{equation}
+In quarter units the shift is \(\delta_i(m)=4\ip{d_i}{\rho_m}=\ip{d_i}{2\xi-t\mathbf1}\) by \eqref{encoder}. Enumerating the 256 bytes gives 18 distinct pairs \((\delta_3,\delta_5)\) and 11 pairs \((\delta_2,\delta_5)\). For each byte, sum \(\nu_{d_i}(n)\) over \(|4n+\delta_i(m)|\ge4q+\mathbf1_{\{\diamond\,=\,>\}}\). Taking extrema over the resulting ratios gives \eqref{offset}. The largest absolute shifts in the original units are \(1,3,2\) for \(i=2,3,5\), respectively. Individual directions can therefore have smaller maxima than those in Table~\ref{tab:cut}.
+
+Byte 126 shifts the \(d_3\) test by \(-3\) and leaves the \(d_5\) test unchanged. The log ratio for this byte is below 16 under both tie conventions. Thus \eqref{offset} guarantees a factor greater than 60,000 for every fixed byte under that average, but \(2^{16}\) would be too large. Even before these offsets are added, the signs distinguish the single-product laws and the projected compression errors (\ap{C}).
+
+\section{Six classes of polynomial directions}\label{sec:7}
+A lattice symmetry preserves the faces of the infinite lattice. To act on message classes it must also preserve \(q\Z^8\). To reuse a projected distribution we also need a symmetry of the random polynomial product. In \(S_8\) consider the maps
+\[
+ g_{j,\ell}(x)=Y^j x(Y^\ell),\qquad 0\le j<16,\quad \ell\in\{1,3,5,7,9,11,13,15\}.
+\]
+They are signed permutations. Acting on a product, the substitution applies to both inputs and the shift to just one. When both inputs have independent, identically distributed symmetric coefficients, changing variables by these permutations preserves the product law.
+
+\begin{proposition}\label{prop:classes}
+Intersecting the orbits of \(g_{j,\ell}\) with the doubled roots and identifying opposite signs gives the six classes in Table~\ref{tab:classes}.
+\end{proposition}
+A single shift \(Y\) flips one sign of a dense vector and permutes the entries. It interchanges even and odd sign parity within each dense orbit, so exactly half of that orbit consists of doubled roots. This is why the intersection is necessary.
+
+\begin{table}[!htbp]
+\tbl{tab:classes}{Pairs of opposite directions, representatives \(d_i\), and two-sided tails in Model B at \(k=3\) and widths \((10,4)\). The sparse cutoff is 3328. Dense rows use 3325, which accounts for the change from Table~\ref{tab:opening}. Logarithms are rounded to two decimals. The single product \(Z\) uses \(d_i/2\) as in \ap{C}. The last column uses \(d_i\).}
+\begin{grid}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrlrr@{}}
+\toprule
+Class & Pairs & Doubled representative & \(\E Z^4\) & \(\log_2 p_i(T_i)\)\\ \midrule
+\(o_0\)&32&\((0,0,0,0,0,0,2,-2)\)&964&\(-313.30\)\\
+\(o_1\)&16&\((0,0,0,0,0,2,0,-2)\)&964&\(-313.42\)\\
+\(o_2\)&8&\((0,0,0,2,0,0,0,-2)\)&868&\(-331.19\)\\ \midrule
+\(o_3\)&16&\((1,-1,-1,-1,-1,-1,-1,1)\)&1009&\(-260.58\)\\
+\(o_4\)&32&\((1,-1,-1,-1,-1,-1,1,-1)\)&913&\(-271.15\)\\
+\(o_5\)&16&\((1,-1,-1,-1,1,1,1,-1)\)&1201&\(-244.64\)\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+\begin{proof}
+Generate the 112 signed sparse and 128 signed dense vectors. For each representative, replace exponent \(i\) by \(\ell i+j\bmod16\), negating the entry and subtracting eight from the exponent when the residue exceeds seven. Keep images in the doubled root list whose first nonzero entry is positive, removing duplicates. The six sets are disjoint and have the displayed sizes, summing to 120. As a check, closing each set under the shift \(Y\) and the substitutions \(3,-1\) before intersecting gives the same counts.
+\end{proof}
+
+\subt{Why six representative probabilities are insufficient}
+At width 10 the two extreme errors \(-2,+2\) occur 128 and 129 times among the 3329 possible inputs. Since the law is asymmetric, the signed permutations need not preserve it. For example, at cutoff 3325 the all-positive direction in \(o_5\) has a log probability between \(0.000518\) and \(0.000519\) above that of the mixed-sign representative.
+
+One can still compare the two representatives after weighting by their class sizes. Each of the 32 blocks contributes the same factor, and the ratio \(16/8\) adds one bit to the first row of Table~\ref{tab:equal}. Thus
+\begin{equation}\label{weighted}
+ \log_2\frac{32\cdot16\,p_5(3325)}{32\cdot8\,p_2(3328)}
+ \in[87.550773,87.550774].
+\end{equation}
+These products use the actual representative tails. The ciphertext upper bound below requires measures that dominate every member of each class. Neither calculation gives the probability of a union of events.
+
+\section{From a projection to decryption failure}\label{sec:8}
+For a compression law \(H\) put \(H^+(z)=\max\{H(z),H(-z)\}\) and \(H^-(z)=\min\{H(z),H(-z)\}\). These even measures need not have mass one. In \eqref{law}, make these replacements on compression coordinates with nonzero projected coefficient. Keep an exact unit atom at zero for a zero coefficient. Write \(\nu_{i,B}^\pm\) for the resulting measures for representative \(i\), and \(\nu_{i,A}^\pm\) for the versions without the final compression factor. Let \(Q(\nu,t)=\sum_{|n|\ge t}\nu(n)\).
+
+\begin{theorem}\label{thm:whole}
+Let \(d_i\) be the representatives in Table~\ref{tab:classes}, \(N_i\) their numbers of pairs, and \(T_i\) their respective cutoffs. Write \(w^{(0)}_0\) for coordinate zero of block zero of the full noise \(w\). Define
+\begin{align}
+ U_A&=32\sum_{i=0}^{5}N_i Q(\nu_{i,A}^+,T_i-\norm{d_i}_1 D_v),\label{ua}\\
+ U_B&=32\sum_{i=0}^{5}N_i Q(\nu_{i,B}^+,T_i),\label{ub}\\
+ L_B&=Q(\nu_{5,B}^-,3334)-8\pr_B\{|w^{(0)}_0|\ge1664\}.\label{lb}
+\end{align}
+Then \(\df_A\le U_A\) and \(L_B\le\df_B\le U_B\). The same lower bound holds in Model B for every fixed message averaged over key generation.
+\end{theorem}
+\begin{proof}
+For fixed \(x\), each substitution in \eqref{mix} bounds the exact factor pointwise. A zero coefficient removes the associated random input, so its factor has mass one. Nonnegative convolution and mixing preserve the inequalities.
+
+To see why one pair of measures covers a whole class, take \(g=g_{j,\ell}\) and use \(g(Y^i x)=Y^{\ell i}g(x)\). Since \(g\) is orthogonal, the projected coefficient at index \(\ell i\bmod8\) computed from \(gd,gx\) is \((-1)^{\lfloor\ell i/8\rfloor}a_i(x)\). The permutation matches zero coefficients to zero coefficients. The even measures absorb all signs, and the independent symmetric entries of \(x\) have unchanged joint law. The same sign and permutation argument applies to the final coordinate factors.
+
+In Model A the unknown final error contributes at most \(\norm{d_i}_1 D_v\) by the triangle inequality. The norms are four and eight for the two types. In Model B its distribution is included directly. For each key, failure for any message implies the corresponding union of tests on noise alone. The same union therefore bounds the maximum conditional probability over messages. Average over keys, then sum over the 32 blocks and the 120 pairs. The tails already include both signs. This proves \eqref{ua} and \eqref{ub} without assuming independence between blocks or faces.
+
+For the lower bound, translate the transmitted lattice point in block zero to the origin. By Table~\ref{tab:cut}, \(|\ip{\dD}{w^{(0)}}|\ge3334\) puts \(w^{(0)}+\rho_m\) strictly beyond one face for any first byte \(m\). A neighboring lattice point is then closer than the origin. If the eight noise coordinates have magnitude at most 1663, the residual has sup norm at most \(1663.5<q/2\), so the origin remains strictly closest among translates by \(q\Z^8\) that represent the same message. Every closest point must therefore decode to a different message. Subtract the union bound for the eight exceptional coordinates to obtain \eqref{lb}. The eight marginals agree by the symmetric product inputs and identical final coordinate laws.
+\end{proof}
+
+For the parameters of Table~\ref{tab:opening}, using the lower measure for \(o_5\) and the upper measure for \(o_2\) proves a log ratio of at least \(85.7776\) for every pair of members at the type cutoffs. Using the two \emph{upper} measures and weighting by class size gives
+\begin{equation}\label{boundratio}
+ \log_2\frac{16\,Q(\nu_{5,B}^+,3325)}{8\,Q(\nu_{2,B}^+,3328)}
+ \in[87.570620,87.570621].
+\end{equation}
+This ratio compares two terms of \eqref{ub}. The difference from \eqref{weighted} comes from replacing the compression laws by their even upper bounds.
+
+\section{Failure at equal ciphertext size}\label{sec:9}
+For \(c\in\{\mathrm{sc},E_8\}\), \(P_c(\mu)\) denotes the Model B failure probability for a fixed message, averaged over keys and encryption randomness.
+A ciphertext occupies \(32(kd_u+d_v)\) bytes. Each row of Table~\ref{tab:global} holds these three parameters fixed. The first row at each rank uses the standard widths. Compare the \emph{scalar lower} bound with the \emph{\(E_8\) upper} bound in Model B. Both refer to a 32-byte message and average over keys. The Model A column answers a separate question about sensitivity to the final compression error.
+
+\begin{table}[!htbp]
+\tbl{tab:global}{Base-two logarithms of bounds on the probability of an incorrect message. Lower endpoints round down and upper endpoints round up. B denotes independent compression errors. A allows any bounded final error as in \refsec{4}.}
+\begin{grid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrrrr@{}}
+\toprule
+&&& \multicolumn{2}{c}{Scalar B} & \(E_8\) A & \multicolumn{2}{c}{\(E_8\) B}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+\(k\)& \((d_u,d_v)\)& Bytes & Lower & Upper & Upper & Lower & Upper\\ \midrule
+2 & (10,4) & 768 & $-147.14$ & $-138.77$ & $-165.28$ & $-208.44$ & $-197.81$\\
+2 & (10,3) & 736 & $-112.76$ & $-104.43$ & $-78.20$ & $-126.76$ & $-116.27$\\
+2 & (9,4) & 704 & $-87.56$ & $-79.34$ & $-96.06$ & $-133.39$ & $-123.21$\\ \midrule
+3 & (10,4) & 1{,}088 & $-173.25$ & $-164.81$ & $-200.38$ & $-246.34$ & $-235.24$\\
+3 & (10,3) & 1{,}056 & $-131.91$ & $-123.52$ & $-94.38$ & $-145.42$ & $-134.55$\\
+3 & (9,4) & 992 & $-95.60$ & $-87.35$ & $-108.27$ & $-147.42$ & $-136.95$\\ \midrule
+4 & (11,5) & 1{,}568 & $-183.20$ & $-174.76$ & $-257.24$ & $-296.60$ & $-285.29$\\
+4 & (11,4) & 1{,}536 & $-162.22$ & $-153.80$ & $-194.69$ & $-240.90$ & $-229.69$\\
+4 & (10,4) & 1{,}408 & $-134.18$ & $-125.83$ & $-159.89$ & $-203.90$ & $-192.83$\\
+4 & (10,3) & 1{,}376 & $-102.35$ & $-94.05$ & $-71.77$ & $-120.90$ & $-109.74$\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+\begin{corollary}\label{cor:scalar}
+In Model B, let \(\ell\) be the scalar lower exponent and \(u_B\) the \(E_8\) upper exponent in the same row of Table~\ref{tab:global}. Every fixed message \(\mu\) satisfies
+\begin{equation}\label{scalarcompare}
+ P_{\mathrm{sc}}(\mu)>2^{\ell}>2^{u_B}\ge P_{E_8}(\mu).
+\end{equation}
+The same inequalities hold for the failure rates defined by the key-dependent maximum in \refsec{4}. The positive lower bound for \(E_8\) in Theorem~\ref{thm:whole} permits division. The scalar failure probability exceeds \(2^{\ell-u_B}\) times the \(E_8\) probability.
+\end{corollary}
+
+\begin{proof}
+Write \(W\) for the constant coefficient of \(w\) in \eqref{noise} and \([x]_q\) for the least nonnegative residue modulo \(q\). The scalar map encodes bit \(b\) at coefficient zero as \(1665b\). The receiver returns \(\lfloor 2[1665b+W]_q/q+1/2\rfloor\bmod 2\) \cite[Algorithms 14 and 15]{nist}. It returns one on received residues 833 through 2496. Hence the sets of \emph{noise} residues giving a wrong first bit are
+\begin{equation*}
+ I_0=\{833,\ldots,2496\},\qquad I_1=\{832,\ldots,2496\}.
+\end{equation*}
+For example, a noise residue of 832 leaves bit zero unchanged but moves the encoding of bit one to 2497, which decodes to zero. Since \(I_0\subset I_1\), the event \([W]_q\in I_0\) forces an error for every message. Its probability in Model B is independent of the message. It bounds the failure probability from below even if the other 255 decisions are dependent.
+
+For one product coefficient, the indices of one input pair bijectively with those of the other. The negacyclic signs and the subtraction in \eqref{noise} can be absorbed into the symmetric coefficients of \(e\) and \(s\). Thus \(W\) has the law of \(256k\) independent copies of \(Z_{\rm sc}\) summed with one independent \(R_{\rm sc}\), where
+\begin{equation}\label{scalarlaw}
+ Z_{\rm sc}=X_1 X_2+X_3(Y_1+U),\qquad R_{\rm sc}=Y_2+V.
+\end{equation}
+The inputs are mutually independent, with \(X_i\sim\bd_{\eta_1}\), \(Y_i\sim\bd_2\), \(U\sim H_{d_u}\), and \(V\sim H_{d_v}\). The integer calculation in \ap{E} gives \(\pr([W]_q\in I_0)>2^\ell\) in every row. Theorem~\ref{thm:whole} supplies the opposite bound for \(E_8\). Since the two events used for the bounds are independent of the choice of message, both bounds also cover the maximum in \refsec{4}.
+\end{proof}
+
+For the scalar upper column, an error requires some noise coefficient of magnitude at least 832. Multiply the two-sided marginal tail by 256. This multiplier appears only in the upper bound. The same marginal at 1664 supplies the correction in \eqref{lb}.
+
+\lead{The cost of saving 96 bytes.}At \(k=3\), reducing \(d_u\) from ten to nine with \(d_v=4\) saves 96 bytes with either encoding. The equal-size log ratio bounds are \(-95.60-(-136.95)=41.35\) at 992 bytes and \(-173.25-(-235.24)=61.99\) at 1,088 bytes. The smallest difference in Table~\ref{tab:global} is \(2.64\) at rank three and widths \((10,3)\). These are separate lower bounds. They do not determine how the actual ratio changes.
+
+\lead{Comparing different sizes.}In Model B the scalar failure probability at 1,088 bytes is at most \(2^{-164.81}\), whereas the \(E_8\) probability at 992 bytes is at least \(2^{-147.42}\). The shorter ciphertext meets the target at the cost of some reliability.
+
+\subt{A shortcut that gives a false upper bound}
+Consider a hypothetical estimate in Model B that uses the sparse representative for every pair, keeping all 32 blocks and all 120 pairs. At \(k=3\) and widths \((10,4)\), the directed calculation in \ap{E} gives \(\log_2\ps(3328)\in[-331.189576,-331.189575]\). Thus
+\[
+ 32\cdot120\,\ps(3328)<2^{12}2^{-331.18}<2^{-319}.
+\]
+The rank-three \((10,4)\) row of Table~\ref{tab:global} gives \(\df_B\ge 2^{-246.34}\). The proposed upper estimate therefore falls below the lower bound by a factor exceeding \(2^{72}\), even after summing over every block and pair. The bytewise calculation in \ap{D} increases this factor to more than \(2^{73}\).
+
+\lead{Rank four.}At \((11,5)\) Liu and Sakzad reported \(2^{-286}\) for their code~\cite[Table II]{mtd}. Our Model B upper bound is \(2^{-285.29}\). At \((10,4)\) both \(E_8\) upper bounds at 1,408 bytes fall below \(2^{-128}\). These widths save 160 bytes. Liu and Sakzad reported \(2^{-199}\) and \(2^{-204}\) for two \(E_8\)-coded variants at this size~\cite[Table 8, p.~21]{packed}. These results use different constructions (see also \refsec{2}). We have not established a common noise law. At \((10,3)\) our Model B lower bound for \(E_8\) exceeds \(2^{-128}\).
+
+\section{Proof of the deterministic comparison}\label{sec:10}
+The proof of Theorem~\ref{thm:primary} uses the face test in \refsec{2}, the noise identity in \refsec{4}, the block decomposition in \refsec{5}, and the class bounds in Sections~\ref{sec:7} and~\ref{sec:8}. Only the scalar lower bound uses the one-bit event from \refsec{9}. The directional ratios in \refsec{6} play no role here.
+
+\subsection{What must be bounded}\label{sec:setup}
+Fix \(k=3\) and \((d_u,d_v)=(9,4)\). Write \(C_j(x)\) for the centered error of the width-\(j\) compression and decompression maps in \refsec{4}, applied coordinatewise. Set
+\begin{equation}\label{detinputs}
+ \begin{aligned}
+ g&=A\T r,& h&=e\T r+e_2,& v_0&=h+s\T g,\\
+ u&=g+e_1,& \Delta u&=C_9(u),& \Delta v&=C_4(v_0+\Enc(\mu)).
+ \end{aligned}
+\end{equation}
+Here \(v_0\) denotes the whole polynomial before adding the message. In \eqref{noise}, \(w_{\rm pre}=h-s\T(e_1+\Delta u)\) and \(w=w_{\rm pre}+\Delta v\). We take the compressor arguments modulo \(q\) and the indicated noise products in the integer lift.
+
+Call \(r\) \emph{regular} if its three components have no common zero in the 128 quadratic factors \(X^2-\zeta\), with \(\zeta=17^{2j+1}\), \(0\le j<128\). A zero means that the whole residue modulo \(X^2-\zeta\) vanishes. As in Stehl\'e~\cite[Lemma 5, p.~11]{stehle}, fixing a regular \(r\) leaves \(g\) uniform in \(R_q^3\). Each column of the uniform matrix maps onto each surviving field, independently across columns and factors. Appendix~\ref{sec:H} gives the factorization and the elementary upper estimate obtained by charging every nonregular vector as a failure.
+
+Table~\ref{tab:det} separates the five contributions to the sharper upper bound. Among regular vectors we first set aside the secrets that fail the test in Section~\ref{sec:density}. The same secret test serves every block. For one or two common zeros we bound the joint event of those zeros and a large projection. Only three or more common zeros are rare enough to charge in full without a projection estimate.
+
+\begin{table}[!htbp]
+\tbl{tab:det}{Upper bounds for failure of an entire \(E_8\) message with deterministic compression at 992 bytes. Each integer multiplies \(2^{-160}\). The first three rows include both signs of all 120 pairs in each of 32 blocks. Mass deficit bounds omitted probability mass on a decimal grid (\ap{E}), while coefficient ceilings round every dyadic convolution coefficient upward (\refsec{complete}). Each column sums its own upward-rounded entries. The theorem uses the larger total on the right.}
+\begin{grid}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Event bounded & Mass deficit & Coefficient ceilings\\
+\midrule
+Regular vector and accepted secret & 557109413 & 557109416\\
+One common zero & 66 & 66\\
+Two common zeros & 559288 & 559288\\
+Secret rejected & 1 & 1\\
+Three or more common zeros & 39 & 1393\\
+\midrule
+Sum of ceilings & 557668807 & 557670164\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+\subsection{Removing the message before averaging}\label{sec:remove}
+Fix a key and couple all messages by using the same \(r,e_1,e_2\). The largest failure probability is at most the probability that some message fails. To bound the union, we use a translation that works simultaneously for every encoded coordinate.
+
+Write \(d\) for a doubled root, \(n_d\) for the size of its support, \(\ell_d=\norm d_1\), and \(T_d\) for the cutoff in Table~\ref{tab:cut}. Thus \((n_d,\ell_d,T_d)\) equals \((2,4,3328)\) or \((8,8,3325)\). In a fixed block, failure requires \(\ip{d}{w^{(b)}}\ge T_d\) for some signed \(d\). By \eqref{encoder} each encoded coordinate lies in \(\mathcal A=\{0,832,1665,2497\}\). For \(x\in\F_q\), \(a\in\mathcal A\), and \(\sigma=\pm1\),
+\begin{equation}\label{shift}
+ \sigma C_4(x+a)\le \sigma C_4(x+\sigma)+2 .
+\end{equation}
+Direct enumeration of all \(3329\cdot4\cdot2\) inputs gives maximum excess two for each sign. Using \(x\) in place of \(x+\sigma\) would cost 208. In particular, a bound on the change from the unshifted value would lose nearly the entire range of the compression error.
+
+For \(d_j\ne0\) choose \(\sigma_j=\operatorname{sign}(d_j)\). Dropping block superscripts, a crossing for any message now implies the single event
+\begin{equation}\label{shiftedevent}
+ \ip{d}{w_{\rm pre}}+
+ \sum_{j:d_j\ne0}d_j C_4\big((v_0)_j+\sigma_j\big)
+ \ge T_d-2\ell_d .
+\end{equation}
+Thus we need no factor of 256 for the possible byte values. The cutoffs are 3320 and 3309. We can now average over the public matrix with all the short inputs fixed.
+
+\subsection{How much conditioning changes the last compressor}\label{sec:density}
+Suppose \(r\) is regular. Fix the five short inputs \(s,e,r,e_1,e_2\), then condition on all 768 coordinates of \(\Delta u\). This fixes \(w_{\rm pre}\). The coefficients of \(u\) remain independent, each uniform on the set of residues giving the observed error, called its fiber. Multiplication by \(-512\bmod q\) sends the fibers to cyclic intervals. Indeed \(C_9(x)\) is the nearest integer to the centered residue of \(-512x\) divided by 512, with half ties upward. For errors \(-3,\ldots,3\) the interval lengths are \(384,512,512,512,512,512,385\).
+
+If \(\phi_m\) is the characteristic function of the uniform law on \(0,\ldots,m-1\) modulo \(q\), put
+\begin{equation}\label{moment64}
+ M_{64}=\max_{m\in\{384,385,512\}}\sum_{t\in\F_q}|\phi_m(t)|^{64}
+ \approx1.496452433<3/2 .
+\end{equation}
+Writing \(b_m(x)\) for the number of ordered sums of 32 such integers with residue \(x\), orthogonality gives each sum as \(q\sum_x b_m(x)^2/m^{64}\). A cyclic count gives the maximum at \(m=384\). Shifts and nonzero dilations preserve the moment.
+
+\lead{Secret test.}An eight-coordinate slice of \(s\) is invertible modulo \(Y^8+1\) over \(\F_q\) if it evaluates nonzero at all eight roots. For each root the largest atom of the evaluation of eight independent \(\bd_2\) coefficients is \(h_0=9243/2^{24}\). Enumerating the \(5^8\) inputs with weights \(1,4,6,4,1\) per coordinate gives largest count \(2366208\) out of \(16^8\). Accept a secret when at least 64 of its 96 independent slices are invertible. Rejection requires at least 33 failures, so its probability is bounded by
+\begin{equation}\label{reject}
+ D_s=\binom{96}{33}(8h_0)^{33}<2^{-172}.
+\end{equation}
+The permutation of slices in \eqref{block} leaves this count unchanged.
+
+\lead{Density relative to uniform.}Select \(n\) coordinates of \(v_0=h+s\T(u-e_1)\) in one block. Each invertible secret slice in \eqref{block} gives an invertible eight-by-eight multiplication matrix, including its possible signed rotation. Its selected rows have rank \(n\). For an accepted secret, choose 64 invertible \(n\)-column minors \(B_j\), one from each of 64 distinct slices. Their input columns are disjoint. All choices can be made with the conditioning above fixed.
+
+Let \(\Phi(t)\) be the conditional characteristic function of the selected coordinates. For minor \(j\) write \(f_j(t)=\prod_{\ell=1}^n|\phi_{j\ell}((B_j\T t)_\ell)|\) using the actual fiber transforms. All other factors have modulus at most one. H\"older's inequality for counting measure gives
+\begin{equation}\label{holder}
+ \sum_{t\in\F_q^n}|\Phi(t)|\le\prod_{j=1}^{64}
+ \left(\sum_{t\in\F_q^n} f_j(t)^{64}\right)^{1/64}\le M_{64}^n .
+\end{equation}
+Each transpose is bijective, so its inner sum factors. Fourier inversion has zero-frequency term one after division by the uniform point mass \(q^{-n}\). The remaining terms have total absolute value at most \(M_{64}^n-1\). Hence every point has probability at most \(M_{64}^n q^{-n}\). For \emph{one} coordinate the probability is also at least \((2-M_{64})/q>1/(2q)\). The lower estimate is useful for the scalar decoder even though it gives no positive bound for \(n\ge2\).
+
+\subsection{Regular contribution to lattice failure}\label{sec:regbound}
+The conditional upper comparison replaces the selected coordinates of \(v_0\) in \eqref{shiftedevent} by independent uniform residues at a cost of \(M_{64}^{n_d}\). The translations preserve uniformity. The direction \(-d\) uses opposite translations. Both translated vectors have the same comparison law, so the two probabilities add to one two-sided tail at a positive cutoff.
+
+Before conditioning on \(\Delta u\), its law for fixed regular inputs is the product of the uniform-input laws \(H_9\). After the upper comparison we can therefore integrate over the Model B variables with indicators for regularity and secret acceptance. Dropping these indicators increases or preserves this nonnegative integral. No independence of the two actual compressor errors is required.
+
+Let \(P_i\) be the upper measure for one pair of slice products in \eqref{law} with \(F=G=\bd_2\), \(d=d_i\), and \(d_u=9\). Explicitly, it is \(Z_{d_i}(F,F)*Z_{d_i}^{+}(F,F*H_9)\), where the superscript uses the even replacement only for nonzero multipliers as in \refsec{8}. Let \(R_i=B_{d_i}(F)*B_{d_i}^{+}(H_4)\) use the same convention. With \(N_i\) from Table~\ref{tab:classes}, the regular, accepted contribution is at most
+\begin{equation}\label{regbill}
+ 32\sum_{i=0}^{5}N_i M_{64}^{n_{d_i}}
+ Q\big(P_i^{*96}*R_i,T_i-2\ell_{d_i}\big).
+\end{equation}
+The 32 blocks are covered by a union bound. Different projections need not be independent.
+
+\subsection{One or two common zeros}\label{sec:delete}
+Suppose the exact common zero set of \(r\) is \(\mathcal Z\), of size \(z=1\) or \(2\). The conditional law of \(g\) is uniform on three copies of the ideal vanishing on \(\mathcal Z\). At each missing factor the output is zero, and all other field outputs remain independent uniforms. In the integral for this stratum replace \(g\) by an independent draw \(g_{\mathcal Z}\) from that fixed law. Enlarge the indicator from equality of the zero set with \(\mathcal Z\) to vanishing on at least \(\mathcal Z\). This increases a nonnegative integral. The law of \(g_{\mathcal Z}\) stays fixed even on the added inputs.
+
+\lead{Deleting slices.}Start again from the original face cutoff. Allow \(104\) for \(C_4\) and two for \(e_2\) per coordinate. This removes the message directly. The remaining sum of 96 paired terms has absolute projection at least \(T_d-106\ell_d\). For component \(k'\) and slice \(a\), write \(c=(b-a)\bmod32\). By \eqref{block} the paired term is
+\[
+ Y^{\mathbf1_{\{a>b\}}}\left(
+ e_{k'}^{(c)}\star r_{k'}^{(a)}
+ -s_{k'}^{(c)}\star\big(e_1+C_9(g_{\mathcal Z}+e_1)\big)_{k'}^{(a)}
+ \right).
+\]
+For each start \(j=0,\ldots,15\), delete the slices \(2i,2i+1\) for \(i=j,\ldots,j+z-1\bmod16\) in every component of \(r,g_{\mathcal Z},e_1\) and the paired slices of \(e,s\). For example, \(j=15,z=2\) deletes \(30,31,0,1\). Each summand survives exactly \(16-z\) starts. The average retained signed projection equals \((16-z)/16\) times the original projection. For at least one start its magnitude is therefore at least
+\[
+ t_{i,z}=\left\lceil(16-z)(T_i-106\ell_{d_i})/16\right\rceil
+\]
+for class \(i\). Taking a union over all 16 fixed starts avoids choosing a distribution after inspecting the data.
+
+\lead{Two different uses of the omitted coefficients.}For \(g_{\mathcal Z}\), write each polynomial as its even and odd parts in \(X^2\). In each part the omitted exponents include \(z\) consecutive powers, using 15 and 16 across the wrap. The columns for two powers have determinant \((\zeta\xi)^j(\xi-\zeta)\ne0\) at distinct roots \(\zeta,\xi\). One power suffices for one root. Every retained vector thus has equally many completions. The retained entries of \(g_{\mathcal Z}\) are independent uniforms, even conditional on the short draws.
+
+For \(r\), the retained coefficients need not stay independent after conditioning on a zero. Instead, in each component and parity fix all omitted coefficients except the eight at exponents \(j+16a\), \(0\le a<8\), of the parity polynomial. At one prescribed \(\zeta\in \mathcal Z\) their contribution is an evaluation at \(\zeta^{16}\), scaled by \(\zeta^j\). Since \((\zeta^{16})^8=-1\), the chance of any required value is at most \(h_0\). The six groups are independent. Even for \(z=2\) we impose only one root condition on \(r\). The two conditions on \(g_{\mathcal Z}\) are both needed for the uniformity argument.
+
+For this start the retained event depends on none of the six omitted groups of \(r\). Integrating them out bounds the joint probability by \(h_0^6\) times the retained tail under the unrestricted short-input law. The \(6(16-z)\) remaining terms use disjoint inputs. Summing over \(\mathcal Z\), starts, blocks, and directions gives
+\begin{equation}\label{smallbill}
+ 16\binom{128}{z}h_0^6\,32
+ \sum_{i=0}^{5}N_i Q\big(P_i^{*6(16-z)},t_{i,z}\big).
+\end{equation}
+The sparse and dense cutoffs are \(2723,2323\) for 90 terms and \(2541,2168\) for 84 terms. Neither the final error nor \(e_2\) enters this convolution again.
+
+\subsection{Completing the upper estimate}\label{sec:complete}
+For at least three common zeros, Appendix~\ref{sec:I} bounds the probability of the zero set alone by
+\begin{equation}\label{many}
+ \binom{128}{3}\big(q^{-3}+2^{-28}\big)^6.
+\end{equation}
+Equations \eqref{regbill}, \eqref{smallbill} for each \(z\), \eqref{reject}, and \eqref{many} give the right column of Table~\ref{tab:det}. The last two entries are ceilings of explicit rationals. For the first three, the calculation enumerates all \(5^8\) first slices per representative in \eqref{mix}, retaining the signs through the construction of the multipliers. The even upper measures then permit absolute multipliers. At zero the factor is exactly one. Each convolution uses nonnegative integer coefficients with a radix greater than their total mass before rounding. Rounding each coefficient upward on a grid of spacing \(2^{-192}\) preserves an upper bound at every step. The tails include equality at both ends.
+
+The left column uses the missing-mass calculation of \ap{E} with denominator \(10^{114}\) and the sharper pair bound of \ap{I}. Rounding the left column only after summing gives \(557668805\) units. The table rounds each entry first. The fifth term changes because the two programs use different upper bounds for three or more common zeros. They use the full rational moment in \eqref{moment64}. Replacing it by \(3/2\) even just for the regular \(o_5\) term would lose the finer exponent. Summing the five right-hand ceilings gives \(557670164\). The exact comparison \(557670164^{100}<2^{2906}\) proves the upper bound in \eqref{primary}.
+
+\subsection{Why the scalar lower bound survives}\label{sec:lower}
+Theorem~\ref{thm:primary} states the lower bound \(2^{-97}\) at \((9,9,9;4)\), above the 992-byte all-allocation floor \(10.71\cdot 2^{-128}\) in Table~\ref{tab:size-opening}. The proof here reuses the secret test and slice deletion of Sections~\ref{sec:density} and~\ref{sec:delete} for self-contained closure of Theorem~\ref{thm:primary}, whereas Section~\ref{sec:scalar-fine} dispenses with block invertibility to treat unequal widths (giving a bound above \(2^{-95.62}\) at \((9,9,9;4)\)). Fix any message. Use the common error interval \(I_0\) of \refsec{9} at coefficient zero. For each fixed first bit, adding its encoding to a uniform input preserves uniformity. The actual final residual can change with the bit. We make the comparison separately for each fixed message. Write \(\mathcal R\) for regularity and \(\mathcal S\) for secret acceptance. In Model B let \(G_0\) be the conditional probability of this interval given the short draws and the first residuals. Only the terminal error at this coefficient remains random. Write \(p_0=\E_B G_0\). The computation of \eqref{scalarlaw} gives \(p_0>2^{-95.60}\).
+
+For regular inputs the first residuals have exactly their Model B law. Conditional on these residuals and on the short draws, use the one-coordinate lower density estimate of Section~\ref{sec:density} for the input to the last compressor. Applying it to the preimage of the error event gives
+\begin{equation}\label{keepindicators}
+ \begin{aligned}
+ P_{\mathrm{sc}}^{\U}(\mu)
+ &\ge (2-M_{64})\E_B[\mathbf1_{\mathcal R}\mathbf1_{\mathcal S}G_0]\\
+ &\ge \tfrac12\big(p_0-D_s-\E_B[\mathbf1_{\mathcal R^c}G_0]\big).
+ \end{aligned}
+\end{equation}
+Here \(0\le G_0\le1\) bounds the loss on rejected secrets by \(D_s\). Simply dropping the indicators would increase the right-hand side. The other loss is the probability of a comparator error \emph{and} a nonregular vector. Subtracting the probability of a nonregular vector alone would give no useful bound.
+
+The interval requires \(|W|\ge833\). We use \(832\), the common necessary threshold for failure of either bit, to reuse the scalar tail test of \refsec{9}. This weakens the bound by one unit of noise. Allow \(106=2+104\) for \(R_{\rm sc}\). Pair each coefficient of \(r\) at index \(a\) with the coefficient of \(e\) at \(-a\bmod256\) in the same component. Use the same permutation for the other product. Deleting the two slices of a single start as in Section~\ref{sec:delete} removes 48 of the 768 paired terms. Each pair survives 15 of the 16 possible starts, so averaging gives a retained sum of 720 terms with magnitude at least \(\lceil15(832-106)/16\rceil=681\).
+
+For a fixed start this retained sum in Model B is independent of all 48 omitted entries of \(r\). Their probability of completing one prescribed common zero is at most \(h_0^6\), conditional on the retained coefficients. The signed distribution of \(Z_{\rm sc}\) in \eqref{scalarlaw} is symmetric. Combining the two exponential tails at \(x=7/6\) and taking the union over factors and starts yields
+\begin{equation}\label{jointloss}
+ \E_B[\mathbf1_{\mathcal R^c}G_0]\le
+ 128\cdot16\,h_0^6\cdot 2(\E_B x^{Z_{\rm sc}})^{720}x^{-681}<2^{-133}.
+\end{equation}
+The last comparison uses the exact signed histograms \(H_9,H_4\) in the scalar calculation, with \(H_4\) needed only for \(p_0\). Since \(2^{2/5}>1.3\), we have
+\[
+ \tfrac12(2^{-95.60}-2^{-172}-2^{-133})>2^{-97}.
+\]
+This proves the lower bound using one bit of any fixed message. For the average of the per-key maxima, Section~\ref{sec:remove} gives the lattice upper bound and the inequality in \refsec{4} gives the scalar lower bound. The latter argument does not cover an arbitrary rule for selecting the message after seeing the key. This proves Theorem~\ref{thm:primary}.\hfill\(\square\)
+
+\section{Minimum length of the scalar ciphertext}\label{sec:scalar-size}
+
+Write \(\beta\) for the centered binomial law of parameter two with weights
+\((1,4,6,4,1)/16\) on \(-2,-1,0,1,2\). For a single width \(d'\), let
+\(D_{d'}=\decomp_{d'}\circ\comp_{d'}\) denote the deterministic numerical map in
+\refsec{4}. Both rounding operations use upward half ties. Let \(C_{d'}(x)\)
+be the centered representative of \(D_{d'}(x)-x\), and \(H_{d'}\) its law on
+uniform \(x\in\F_q\). At \(d'\ge12\), \(D_{d'}(x)=x\) modulo \(q\) because the
+error in replacing a coefficient by its grid point before the final
+round is less than \(1/2\). Allowing these widths makes the width count
+include padded allocations. For each coordinate the scalar rule
+subtracts \(s\T D_{\mathbf d_u}(u)\) from \(D_{d_v}(v)\) and decides using
+the one-bit compression map \(\comp_1\). The noise residues giving a wrong bit are \(833,\ldots,2496\)
+for bit zero and \(832,\ldots,2496\) for bit one. The set
+\(I_0=\{833,\ldots,2496\}\) from \refsec{9} thus gives a common sufficient event. The encoded bit
+is \(1665b\) with \(b\in\{0,1\}\).
+
+For rank three set \(g=A\T r\), \(h=e\T r+e_2\), and \(u=g+e_1\).
+In this section the argument to the terminal compressor is
+\(v=h+s\T g+1665\mu\), with products interpreted negacyclically. The
+integer lift of the noise before the terminal error is
+\[
+ W_{\rm pre}=h-s\T(e_1+C_{\mathbf d_u}(u)).
+\]
+We use the event \(I_0\bmod q\) after adding \(C_{d_v}(v)\) to this lift.
+The upper bound at 1,088 bytes uses the necessary threshold \(832\)
+because it must cover both bits.
+
+\subsection{Uniformity on the regular part of the experiment}
+
+The 128 distinct nonsquares \(\zeta=17^{2j+1}\bmod q\), \(0\le j<128\),
+satisfy \(\zeta^{128}=-1\). The polynomials \(X^2-\zeta\) are thus the
+irreducible factors of \(X^{256}+1\).
+Call \(r\) regular if no factor divides all three of its components.
+For each fixed regular \(r\), in each factor the nonzero row functional
+from a column of \(A\) maps a uniform column onto the field. Distinct
+columns and factors are independent. Consequently on this event we can
+draw \(u\) as 768 independent uniform residues, independently of the
+short inputs, and set \(g=u-e_1\).
+
+For one factor and one component and parity, fix all coefficients of
+the parity polynomial except those with exponents \(0,16,\ldots,112\).
+The maximum atom of their evaluation, over all possible factors and
+targets, is \(h_0=9243/16777216\). This follows by enumerating the eight
+centered binomial terms with weights \(1,\zeta^{16},\ldots,\zeta^{112}\).
+The six groups are independent. In particular the nonregular probability
+is at most \(R_0=128h_0^6\). Leaving only one unknown in each evaluation
+gives the looser bound \(128(3/8)^6\).
+
+\subsection{Lower comparison for fine compression}\label{sec:scalar-fine}
+
+Suppose all three widths are at least nine. Fix a coefficient and
+condition on all short draws with \(r\) regular, and on every value
+of the first residuals \(C_{\mathbf d_u}(u)\). Then \(W_{\rm pre}\)
+is fixed. The conditional \(u\) coefficients are independent
+uniforms on the sets giving their observed residuals. A coefficient
+with width \(d'\) is mapped by the nonzero dilation \(-2^{d'}\) to a
+consecutive interval in centered residues. Indeed the residual is
+the nearest integer to the centered dilated value divided by \(2^{d'}\).
+Consider those intervals of full length \(m_{d'}=\min(2^{d'},q)\), and
+retain their coordinates with a nonzero multiplier in the coefficient
+of \(s\T g\).
+
+For the uniform law on \(0,\ldots,m-1\) modulo \(q\), let
+\(\phi_m\) be its characteristic function. When we have at least
+128 retained coordinates, H\"older's inequality applied to their
+conditional characteristic functions gives
+\[
+ \sum_{t\in\F_q}\big|\E[\exp(2\pi\mathrm i\,t v_i/q)
+          \mid \text{conditioning}]\big|
+ \le M_{128},\qquad
+ M_{128}=\max_{d'\in\{d_{u,1},d_{u,2},d_{u,3}\}}
+       \sum_{t\in\F_q}|\phi_{m_{d'}}(t)|^{128}.
+\]
+Each retained multiplier is nonzero and permutes the frequencies.
+The modulus of any unused factor is at most one. Fourier inversion
+therefore bounds the conditional mass of every \(v_i\) below by
+\((2-M_{128})/q\) when the latter is positive. This is the one-coordinate
+comparison with 128 factors in place of the 64 in \refsec{density}. The moment equals
+\(q\) times the collision probability for two independent sums of 64
+uniform draws from the interval. We evaluate it by cyclic convolution
+and by counting bounded compositions after reflecting one sum.
+
+Let \(f_{d'}\) denote the total number of residues in the full-length
+sets at width \(d'\). The probability of too few retained coordinates,
+computed with independent first residuals from the \(H_{d'}\), is at most
+\[
+ J_{\rm bad}=\pr\{\operatorname{Bin}(768,\min_{d'} 5 f_{d'}/(8q))<128\}.
+\]
+For a fixed output, negacyclic multiplication uses the entries of \(s\)
+in a signed permutation. The 768 indicators thus come from independent
+pairs of secret entries and uniform-input residuals in this calculation,
+and their probabilities are bounded below by the rate in \(J_{\rm bad}\).
+
+In the comparison law draw all first residuals independently from
+the corresponding \(H_{d'}\), with the short variables at their original
+product law. Add an independent residual \(V\sim H_{d_v}\) at the
+selected output. With \(G=(e\T r+e_2)_i\),
+\(U_s=-(s\T(e_1+C_{\mathbf d_u}))_i\), write \(p=\pr\{G+U_s+V\in I_0\bmod q\}\).
+For a fixed short input and its first residuals, replacing the terminal
+input by a uniform residue gives exactly the preimage probability
+computed with \(V\). Applying the lower density bound, then charging
+the two excluded events in this comparison law, gives a lower bound for
+the \emph{regular} common error event of
+\begin{equation}\label{eq:sc-lower}
+  L=(2-M_{128})(p-J_{\rm bad}-B),
+\end{equation}
+where \(B\) bounds the joint probability of nonregularity and the interval.
+
+The crude choice is \(B=R_0\). A sharper bound is needed for some
+widths. Write \(m_Y(x)=\E[x^Y]\), \(x=5/4\).
+Use independent copies of \(\beta\) and the applicable \(H_{d'}\) in
+\(Y_{d'}=\beta \beta'-\beta''(\beta'''+H_{d'})\). Apart from the separate \(e_2\) and
+\(V\), the lifted comparison error is the sum of 256 copies of
+\(Y_{d_{u,j}}\) for each polynomial. Signs from the negative wrap can
+be absorbed into the symmetric factors. Each \(Y_{d'}\) is symmetric
+even when \(H_{d'}\) is asymmetric. Tilt the product law by \(x\)
+to the signed lifted error, and normalize. Under either sign,
+each \(r\) coefficient has likelihood ratio at most
+\(m_{\beta}(x^2)/m_{\beta\beta'}(x)\), since its short partner has law \(\beta\).
+All coordinates of \(r\) remain independent. For any factor we
+condition on the complement of its six eight-entry evaluation
+groups. The tilted probability of a specified evaluation is at
+most \(h_0[m_{\beta}(x^2)/m_{\beta\beta'}(x)]^8\) per group. The common interval
+requires the absolute lifted error to be at least 833. Markov's
+inequality on the two signs therefore allows the choice
+\begin{equation}\label{eq:sc-tilt}
+ B=\min\left\{R_0,\,
+ 256x^{-833}\left[h_0\left(\frac{m_{\beta}(x^2)}{m_{\beta\beta'}(x)}\right)^8\right]^6
+ m_{\beta}(x)\max\{m_V(x),m_V(x^{-1})\}
+ \prod_{j=1}^3m_{Y_{d_{u,j}}}(x)^{256}\right\}
+\end{equation}
+for \(d_v\ge2\). We use \(R_0\) for \(d_v=1\).
+This charges the rare event at the scale of the noise tail.
+
+\subsection{From one bit to a message}\label{sec:scalar-pair}
+
+For \(d_v\ge3\), let \(t=833-\max|\operatorname{supp}H_{d_v}|\).
+Two common bit errors require \(|(W_{\rm pre})_i|\ge t\) at both
+coordinates. For regular \(r\), replace the first residuals by their
+uniform-input laws and drop the regularity indicator to upper bound
+the resulting intersection. This step uses no assumption about the
+joint law of the final compression errors.
+
+For two coordinates with nonzero difference \(\delta\), condition
+on the first input of one polynomial product, a vector with independent
+entries of law \(\beta\). For each of the four pairs of signs of the
+coordinates, integration over each independent coefficient of the
+second input gives a factor \(m_D(x^{\pm a\pm b})\), where \(D=\beta\) or
+\(\beta+H_{d'}\) and the two entries \(a,b\) are separated by \(\delta\).
+The permutation of 256 indices by adding \(\delta\) has even cycles.
+The two alternating edge sets are each matchings, including the
+two directed edges of a cycle of length two. Use Cauchy--Schwarz
+on the products over the two matchings. Because the squares within a
+matching use disjoint independent pairs, the moment for one product
+is at most \(A(D)^{128}\), where
+\[
+ A(D)=\E_{a,b\ \mathrm{iid}\ \beta}
+          \max\{m_D(x^{a+b}),m_D(x^{-a-b})\}^{2}.
+\]
+The signs can be absorbed into the symmetric first entries.
+With \(x=5/4\), an upper bound for the intersection of two regular common errors is
+\[
+ B_2=4x^{-2t} m_{\beta}(x)^2 A(\beta)^{384}
+                   \prod_{j=1}^3A(\beta+H_{d_{u,j}})^{128}.
+\]
+The factor \(m_{\beta}(x)^2\) comes from two distinct \(e_2\) entries.
+For the whole message we use
+\begin{equation}\label{eq:sc-union}
+ \max\{L,256L-\tbinom{256}{2}B_2\}.
+\end{equation}
+At \(d_v=1,2\) the bound \(L\) suffices.
+The argument holds for any fixed message because \(I_0\) suffices for
+both bit values at each coordinate.
+
+\subsection{Lower bound for coarse compression}\label{sec:scalar-coarse}
+
+For \(d'\le8\), each bin of the first compressor is a cyclic interval
+of \(13\cdot2^{8-d'}\) residues with one extra residue in one bin.
+Discard this extra endpoint. Conditional on retention the bins are
+uniform. Split each bin into blocks of 13 consecutive residues.
+Given the bin and block the coefficient has an independent uniform
+digit in \([-6,6]\) after translation.
+
+At the output coefficient zero put \(B_0=(s\T D_{\mathbf d_u}(u))_0\).
+For \(B_0=1600,\ldots,1729\), direct enumeration of \(\comp_1(D_{d_v}(y)-B_0)\)
+on \(y\in\F_q\) for \(d_v=1,\ldots,30\) gives at least 1658 inputs that
+produce either bit. Hence for any fixed translation of the terminal
+input, some noise integer in \([-836,836]\) causes an error, since
+\(1673+1658>3329\). We bound the mass available at every such integer.
+
+\lead{All first widths at most four.}
+For \(s\) the counts of unit and double magnitudes have means
+\(384,96\) and variances \(192,84\). At least 340 units and 80 doubles
+occur with probability at least
+\(\tau=1-192/45^2-84/17^2\) by Chebyshev's inequality. Require one unit
+in a designated maximum-width polynomial, at additional loss at
+most \(2^{-256}\). Choose that entry as a pivot. Fix the magnitudes
+and nonpivot bins. The independent nonpivot signs give a centered
+sum of reconstruction errors relative to the ideal grid points
+\(q y/2^{d'}\) with variance at most 767. This sum is in \((-64,64)\)
+with probability at least \(1-767/64^2\). The maximum-width ideal grid
+contains every smaller grid. Choose its bin so that the signed
+ideal points sum to \(q/2\bmod q\), at cost at most a factor 16.
+The pivot's rounding error is at most \(1/2\), which gives the
+required range of \(B_0\). After fixing the subblocks,
+keep 340 unit digits and 80 doubled digits. Their exact convolution
+has minimum mass \(w_4\) on the required interval. Multiplying \(w_4\) by
+\((1-R_0)(\tau-2^{-256})(3328/3329)^{768}(1-767/64^2)/16\)
+gives a bound exceeding \(2^{-74}\). With factor \(1/256\) in place of
+\(1/16\) and without the pivot-existence subtraction, the same formula
+evaluates equal first widths through eight in the supplement, although
+\refsec{scalar-coverage} uses the two-polynomial bound below whenever
+a first width exceeds four.
+
+\lead{Two designated polynomials.}Choose a polynomial of width at most eight and another polynomial of width at least five. Their widths may coincide. On the first, require exactly 120 units and 56 doubles of \(s\). This choice trades a smaller probability for the count event against a wider spread of the retained digits. Each double contributes four times the variance of a unit. On each other polynomial require at least 100 units and 20 doubles. Let \(p_{\rm c}\) be the probability of the exact counts and \(p_{\rm o}\) that of the two lower limits on one polynomial. Both follow from the multinomial law with category probabilities \(1/2,1/8,3/8\).
+Require regularity and at least 340 units and 80 doubles of \(r\),
+at probability at least \(\tau-128(3/8)^6\). The one-coefficient estimate suffices here and avoids the eight-term evaluation used for \(R_0\).
+Retain the 256 coarse inputs with probability \((3328/3329)^{256}\).
+Condition on their bin and block indices and on the nonpivot residues
+of the other two polynomials. Leave the coarse digits unexposed and
+choose a unit pivot in the second designated position. For at least 23 pivot residues,
+\(B_0\) with the pivot before its rounding is in \([1654,1676]\).
+A width of at least five gives rounding error at most 52, so these
+residues put the rounded \(B_0\) in the desired interval.
+
+After fixing the pivot, \(B_0\) is fixed. In
+\(v=h+s\T(u-e_1)+1665\mu\), retain the 120 unit and 56 doubled digits
+of the coarse polynomial, and the short terms with 660 unit and
+176 double multipliers supplied by the required counts of \(r,s\).
+These \(e,e_1\) entries are independent of the selected digits and
+the pivot given the fixed \(r,s\), since regularity lets us expose
+\(u\) independently. Fix the unused variables. The exact remaining
+law is a sum of the uniform digits and the short terms. The short
+part is obtained from
+\((1+\theta)^{2640}(1+\theta^2)^{704}\) by centering and normalization by
+\(2^{3344}\). Let \(w_\ast\) be the minimum mass of the resulting
+integer sum on \([-836,836]\). The lower bound is
+\[
+ p_{\rm c}p_{\rm o}^2\bigl(\tau-128(3/8)^6\bigr)(3328/3329)^{256}(23/q)w_\ast
+ >10.71\cdot 2^{-128}.
+\]
+The integer convolution and a separate downward cyclic convolution
+give bounds above the target.
+
+\subsection{An upper bound at 1,088 bytes}\label{sec:scalar-upper}
+
+At widths \((10,10,10;4)\), remove the terminal error and \(e_2\). Their respective magnitude
+bounds are \(104\) and \(2\). A wrong bit implies
+that the remaining integer error has magnitude at least
+\(832-104-2=726\). This necessary condition is independent of the message.
+
+For each exact common-zero set of \(r\), say \(\mathcal Z\) of size \(z\), the
+three components of \(g\) are uniform on the ideal with these
+vanishing factors. Keep this law fixed in the integral for this
+stratum, then enlarge the event to vanishing on at least \(\mathcal Z\).
+For each of 128 starts, omit \(z\) consecutive exponents modulo 128
+from both parity streams for each component of \(r,g\), and the
+corresponding paired entries in the products. Since each paired term
+survives \(128-z\) starts, at least one retained sum has magnitude at
+least \(\lceil726(128-z)/128\rceil\). The evaluation matrix on the
+omitted powers has full rank at the \(z\) distinct roots. This is a
+Vandermonde matrix after removing row factors and the column signs
+from wraparound. The retained entries of \(g\) are therefore independent
+uniforms. With retained \(r\) fixed, there is at most one completion
+per component and parity, with probability at most \((3/8)^{6z}\)
+across all six streams.
+
+Let \(\chi=m_{Y_{10}}(4/3)\), evaluated by exact summation. Markov's
+inequality, the union over signs, starts, and output coordinates,
+and the sum over strata give
+\[
+ 65536\sum_{z=0}^{128}\binom{128}{z}(3/8)^{6z}
+     \chi^{768-6z}(4/3)^{-\lceil726(128-z)/128\rceil}<2^{-144}.
+\]
+The sum includes \(z=0\) and \(z=128\). The union may overcount starts.
+Because the event is independent of the message, the same bound is
+valid for the average per-key maximum.
+
+\subsection{Exact calculation and width coverage}\label{sec:scalar-coverage}
+
+The four partial sums of a positive width tuple with total at most
+\(n\) form a strictly increasing four-element subset of
+\(\{1,\ldots,n\}\). Thus the number of ordered tuples is \(\binom n4\).
+Permuting the first three widths preserves the experiment by permuting
+the short polynomials and the corresponding matrix entries. The
+fine calculation covers all such tuples with minimum first width
+at least nine, up to permutation. Otherwise either all three widths are at most four or a polynomial of width at most eight can be paired with a different polynomial of width at least five. The bounds of \refsec{scalar-coarse} cover
+these cases. The largest last width through 1,056 bytes is 30.
+
+The auxiliary law for \(p\) is a cyclic convolution of the laws of
+the \(Y_{d_{u,j}}\), the remaining short coefficient, and \(H_{d_v}\).
+Two orders of the convolution give dyadic lower bounds with downward
+rounding at every step and a scale of \(2^{256}\). Each intermediate is
+a subprobability. It is dominated pointwise by its exact counterpart.
+We use the smaller of the two lower bounds on \(p\) in
+\eqref{eq:sc-lower}. All losses, moments, and comparisons in
+\eqref{eq:sc-lower}--\eqref{eq:sc-union} are rational.
+At budgets 992, 1,024, and 1,056 bytes the computed minima of the
+lower bounds, in millionths of \(2^{-128}\) rounded down, are
+\(10714441,10714441,1565706\). The last minimum is attained by
+permutations of the first widths in \((9,10,10;4)\).
+A separate cyclic convolution by binary powers and
+a bound that restricts the centered value of \(G\) in place of tilting
+also certify a lower bound greater than \(\tfrac32\cdot 2^{-128}\) for
+each of the 41 fine-width cases up to permutation.
+The strict upper bound at \((10,10,10;4)\) and the lower bounds for
+each shorter size prove Theorem~\ref{thm:scalar-minimum}. The latter
+are uniform over fixed messages, so they also bound the mean of the
+per-key maxima.
+
+
+\section{Implementation and its verification}\label{sec:implementation}
+The integer decoder compares the two translates of \(D_8\) in the unrounded lattice \(\Lambda\). Searching for the closest of the 256 rounded encodings would change the decision regions in \eqref{slab}.
+
+\subt{A nearest point by two parity corrections}
+For an input block \(y\) reduced modulo \(q\), multiply all lengths by four. For each \(t\in\{0,1\}\), form \(z_j=(4y_j-qt)\bmod 4q\). The two available residues for a bit are \(0,2q\) on a circle of length \(4q\), with distances
+\[
+ a'_j=\min(z_j,4q-z_j),\qquad b'_j=2q-a'_j .
+\]
+Choose the closer residue in each coordinate and set \(m'_j=\min(a'_j,b'_j)\). If the bit parity is odd, a valid word must change an odd number of choices. Each change increases the squared distance by
+\[
+ (2q-m'_j)^2-(m'_j)^2=4q(q-m'_j)\ge0.
+\]
+Thus flipping one coordinate with maximal \(m'_j\) is optimal. Compare the two minimized distances, including any flip cost, then recover the first seven bits and the translate bit. The non-vector C implementation of the \(E_8\) decoder chose bit zero on a coordinate tie, the lowest maximizing index on a repair tie, and translate \(t=0\) on a tie of total costs. All calculations use integer residues.
+
+\subt{From source code to a particular binary}
+A compiler can turn selection by a mask into a conditional branch \cite{simon}. The non-vector \(E_8\) implementation used barriers to limit compiler transformations of selection masks. The vector implementation used Arm NEON instructions to evaluate eight blocks in parallel. A separate entry point saved, set, and restored the data-independent timing (DIT) state on the tested Arm target.
+
+The verification kit \cite{kit} includes a script, \code{public\_kit/replay\_all.sh}, that compiled the codec, ran tests with an undefined-behavior sanitizer, and checked the resulting machine instructions. The tests passed for all 65,536 signed 16-bit residue reductions, all 256 symbols, 61,440 root-directed interior tests, and 100,000 deterministic inputs compared with a search over the 256 unrounded classes. The vector comparison covered 320,000 blocks, including 32,000 boundary ties.
+
+The instruction checker inspected selected compiled paths at \code{-O2}, \code{-O3}, and \code{-Os}. It detected no branches or memory addresses classified as secret-dependent and checked the DIT transitions on the selected path. Its conclusion depends on its instruction model and classification of data flow. These checks cannot establish constant execution time for every binary or exclude microarchitectural leakage. \ap{G} reports separate timing measurements.
+
+\lead{Cryptographic scope.}The public key and the masking arithmetic of the encryption layer remain in place. Adding a deterministic encoding to a uniform masked component preserves its uniformity. This observation alone gives no concrete chosen-ciphertext security bound. The variants require matching implementations and distinct protocol identification. They are research constructions outside FIPS 203.
+
+\section{Discussion}\label{sec:discussion}
+The target in the rank-three model is a probability of any wrong bit
+of at most \(2^{-128}\) for each fixed message after averaging over
+keys and encryption randomness. No redistribution of positive integer
+polynomial widths brings the scalar ciphertext below 1,088 bytes at
+this target. The \(E_8\) construction meets it at 992 bytes. The minimum
+covers all 40,920 shorter width allocations, with its smallest lower bound
+at permutations of \((9,10,10;4)\) (1,056 bytes) exceeding \(2^{-128}\) by
+a factor of \(1.5657\) (about \(0.65\) bits), while the construction
+uses a single encoding and allocation.
+The minimum directly affects how designers can reduce ciphertext
+length at this target. Within the scalar family a change of widths
+cannot reach the 992-byte length that the lattice construction attains.
+
+\lead{Why the proof works.}The elementary estimate in \ap{H} stops at \(2^{-63.20}\). We keep the dependence between the rounding steps by conditioning on the first error, then prove upper and lower bounds for the resulting distribution at the second compressor. For exceptional inputs we estimate the probability of a large error occurring together with the exception. This last step matters on both sides of the comparison.
+
+\lead{What the geometry contributes.}The example illustrates a broader method. Choose a symmetry of an exceptional mathematical structure, identify the computational step that can break it, and supply a checkable certificate for the size of the effect. Here a symmetry of the flat \(G_2\) three-form preserves the \(E_8\) lattice. Polynomial multiplication can break that symmetry in the noise law. At 1,088 bytes the two resulting crossing probabilities differ by a factor greater than 60,000 in Model B. This explains why a geometric orbit alone cannot justify reusing one probability. The six class bounds in Theorem~\ref{thm:whole} work because each controls every direction in its class. The signed maps, integer counts, and directed probability bounds make each link in that argument independently checkable.
+
+\lead{Scope of the comparison.}Theorem~\ref{thm:primary} uses independent short draws and a uniform matrix. It gives an average over keys, with no guarantee for an individual key or for a concrete seed expansion. It makes no claim about attack cost. The ten comparisons in Table~\ref{tab:global} use independent compression errors in Model B. At 992 bytes their corresponding upper and lower bounds are \(2^{-136.95}\) and \(2^{-95.60}\). Crossing events overlap, so their individual probabilities do not determine the exact failure rate.
+
+\subt{Evidence for each statement}
+\lead{Geometry.}The Lean~4 proofs in the verification kit establish finite code identities, the six-class partition, and the scaled integer Voronoi implication. The two Python geometry checks evaluate the signed maps on all 35 three-form coefficients, regenerate 240 roots, and count the flat orbit against the six representatives. The orbit and affine arguments in \ap{B} are mathematical proofs outside Lean.
+
+\lead{Deterministic comparison.}The numerical supplement recalculates both columns of Table~\ref{tab:det}, the single-coordinate lower bound, and its two losses. The columns share the conditioning and deletion arguments. For three or more common zeros the left column uses the sharper pair bound in \ap{I}, while the right uses a looser analytic estimate. The conditioning and deletion arguments are mathematical proofs outside Lean.
+\lead{Probabilities.}The kit combines exact integer checks with directed 192-bit arithmetic from the GNU Multiple Precision Floating-Point Reliable (MPFR) library. It supplies the representative tails in Table~\ref{tab:classes}, the scalar upper bounds, and the \(E_8\) bounds in Table~\ref{tab:global}. Two additional integer programs evaluate the scalar lower bounds using the same Model B input law. The numerical supplement uses integer lower bounds for \refsec{6} and the MPFR routines for a second calculation. Both use the same inputs. \ap{E} explains the rounding and the comparisons.
+
+\lead{Formal scope.}Lean checks sums of rational upper bounds on the six class contributions in the Chernoff calculation of \ap{C}. Its probability assembly theorem assumes a union bound and six analytic enclosures. It neither derives those premises from the sampling program nor certifies the sharper convolution table. The closest-point code and instruction checker lie outside the formal proof.
+
+\lead{Reproduction.}On the same Apple Silicon computer, a separate Linux environment reproduced the integer comparisons, the native MPFR results, and the Lean checks of 40 audited theorem statements. Both systems used the same mathematical programs and inputs. This agreement tests the computations across software environments. It leaves the probability argument for Theorem~\ref{thm:primary} to the proof in \refsec{10}. The instruction checks and timings used macOS.
+
+\subt{Code and data availability}
+The supplementary archive \code{e8-mlkem-supplement.tar.gz}
+(directory \code{e8-mlkem-supplement}) accompanies this manuscript
+directly and has no separate public repository or digital object
+identifier. It contains this article, the source programs, and the
+measurements. The file \code{README.md} gives the commands,
+\code{SHA256SUMS} lists the file digests, and \code{sh reproduce.sh}
+runs the complete check in a clean working directory. For the two inner
+archives in \code{evidence}, \code{Scalar-widths.tar.gz} runs the five
+scalar programs in order for Theorem~\ref{thm:scalar-minimum}, and
+\code{E8-deterministic.tar.gz} runs \code{rebuild.py} with the native
+checks for Theorem~\ref{thm:primary}. Its archived source numbers
+the 992-byte comparison as Theorem~1 and the two probability tables as
+Tables~5 and~6. They correspond here to Theorem~\ref{thm:primary} and
+Tables~\ref{tab:global} and~\ref{tab:det}. The program \code{check\_results.py}
+compares the regenerated values with this edition. The deterministic
+proofs lie outside Lean.
+
+The earlier deposit and repository~\cite{kit} supply the original code
+and formal geometry at commit \code{55c4c80}. They predate
+Sections~\ref{sec:10} and~\ref{sec:scalar-size} and cite
+a different geometry manuscript. We use the coordinates of~\cite{iben}
+here. \ap{G} reports new measurements. The supplement includes
+the ordered batch times and their analysis in \code{timings}.
+
+\subt{Author statement and disclosure}
+The author conceived the research program, directed the software design,
+and set the verification criteria. Anthropic Claude, Google Gemini,
+Alibaba Qwen, and OpenAI systems assisted with derivations, code,
+formal proofs, testing, and editing. OpenAI Codex assisted with the
+symmetries and projection calculations in Sections~\ref{sec:2}--\ref{sec:9},
+the deterministic arguments and verification programs in
+Sections~\ref{sec:10} and~\ref{sec:scalar-size}, the checks in
+Sections~\ref{sec:implementation} and~\ref{sec:discussion}, the timing
+study in \ap{G}, and drafting throughout. Google Gemini (Antigravity)
+assisted with reference verification, notation disambiguation, and
+validation checks for this revision. The author is responsible for the
+work and declares no competing interests.
+
+\appendix
+\section{The lattice identification and the face test}\label{sec:A}
+\subt{Construction A in the specified order}
+The rows of \(H\) have rank three and are mutually orthogonal over \(\F_2\). Their seven nonzero linear combinations have weight four, since a nonzero binary linear functional is one on four labels. The kernel consists of the row space and its translate by the all-ones word. Its weights are \(0,3,4,7\), with multiplicities \(1,7,7,1\). The extended code has weights \(0,4,8\) with multiplicities \(1,14,1\). Polarizing the weights shows self-orthogonality. Dimension four then gives self-duality.
+
+Words of the extended code are the affine functions on the eight labels. Indeed the three coordinate functions and the constant function span four dimensions and satisfy its checks. For \(z\in L_8\), the sum of the two entries of \(z\bmod2\) in an adjacent pair is the binary derivative in the direction of label \(1\). It is constant across pairs. The four even indices form a binary plane on which an affine function has even weight. Hence \(Jz\) has common coordinate parity, and its sum, twice the sum on even indices, is divisible by four. These conditions define \(2E_8\).
+
+The inclusion \(J L_8\subseteq 2E_8\) is equality. The index of \(L_8\) in \(\Z^8\) is \(2^4\), \(|\det J|=2^4\), and \(E_8\) has covolume one since it is the union of two cosets of the index-two lattice \(D_8\). Both sides therefore have covolume 256.
+
+\subt{Why the roots suffice}
+Put \(L=2E_8\). The labels used to prove the face test belong to \(L/2L\). After dividing by two, this becomes \(E_8/2E_8\). The encoder instead identifies messages modulo \(2\Z^8\). Both quotients have 256 elements, but \(2\mathbf e_0\in 2\Z^8\) and \(2\mathbf e_0\notin 2E_8\). For \(\lambda\in L\) use the following label for \(L/2L\), reduced modulo two.
+\[
+ \left(\lambda_0,\ (\lambda_1-\lambda_0)/2,\ldots,(\lambda_6-\lambda_0)/2,\ \sum_i\lambda_i/4\right).
+\]
+Its kernel is \(2L\). Indeed a zero label forces all entries even, the first seven congruent modulo four, and the sum divisible by eight. The eighth entry must share that residue. Conversely every element of \(2L\) has zero label. Enumerating the doubled roots and their orthogonal sums gives 120 labels with a root pair and 135 other labels each with 16 distinct sums of squared length 16. Together with zero these exhaust the 256 labels.
+
+Every squared length in \(L\) is a multiple of eight. For a nonzero vector \(\lambda\) other than a doubled root, choose a witness \(\omega\) with the same label and squared length \(0,8\), or \(16\). Then \((\lambda\pm\omega)/2\in L\) have nonnegative inner product and sum to \(\lambda\). Unless one vanishes, both are shorter than \(\lambda\). If one vanishes, \(\lambda\) is already a signed orthogonal sum. The inequalities \(2\ip{x}{d}\le\norm d^2\) for doubled roots therefore extend by induction to all lattice vectors, since the inequalities add for summands with nonnegative inner product. The argument preserves strict inequalities for nonzero vectors. Scaling by \(q/4\) proves \eqref{slab} over the reals. The Lean theorem uses scaled integers.
+
+\section{One geometric orbit meets all six classes}\label{sec:B}
+\begin{proposition}\label{prop:orbit}
+Consider signed coordinate permutations that fix \(\mathbf e_0\) and preserve the flat form \(\phi\) in \eqref{phi}. Conjugate this group by \(J/\sqrt2\) to act on decoder directions. The orbit of \(\{\pm d_2\}\) consists of 56 opposite pairs. Its intersections with \(o_0,\ldots,o_5\) have the following sizes.
+\[
+ \begin{array}{c|rrrrrr|r}
+ &o_0&o_1&o_2&o_3&o_4&o_5&\text{Total}\\ \hline
+ \text{All pairs}&32&16&8&16&32&16&120\\
+ \text{Pairs in the orbit}&12&8&4&8&16&8&56
+ \end{array}
+\]
+
+\end{proposition}
+\begin{proof}
+A permutation preserving the seven triple supports preserves addition of distinct binary labels, since the third label on a line is the sum of the first two. It therefore preserves the extended code. In Construction A coordinates the orbit of \(z_2\) is confined to the seven four-element complements with signs.
+
+On the support \((2,3,6,7)\) the rows of \(H\) restrict to \(0011,1111,0101\). They generate all eight even sign flips. Also use the signed permutation \(\mathbf e_4\mapsto\mathbf e_5,\ \mathbf e_5\mapsto-\mathbf e_4,\ \mathbf e_6\mapsto-\mathbf e_7,\ \mathbf e_7\mapsto\mathbf e_6\), fixing the other axes. This signed map fixes the support setwise and changes the parity of the signs there. Substitution in \eqref{phi} gives the seven original coefficients. This gives all 16 sign choices on the initial support. Without the extra map the rows and \(S\) reach only 28 pairs. Indeed \(S\) normalizes the diagonal signs by linearity and has order seven because its cycle carries two minus signs. The permutation of \(S\) cycles the seven supports, since its seven-cycle on nonzero labels cannot fix a four-element subset. There are \(7\cdot16=112\) signed lifts, hence 56 pairs.
+
+For a dense root the vector \(Jd/2\) has one nonzero entry per adjacent pair. It omits the parity coordinate exactly when the first two entries of \(d\) are opposite. The substitution \(Y\mapsto Y^9\) reverses the odd coordinates, interchanging membership and nonmembership within each dense class. For a sparse root, the two positions must lie among \(2,\ldots,7\) in different adjacent pairs. The greatest common divisor of their separation with eight is \(1,2,4\) for \(6,4,2\) position pairs, respectively. This invariant separates the three sparse representatives of \refsec{7}. Two relative signs per position pair give the stated counts.
+\end{proof}
+
+\subt{Two limits on the symmetry}
+In decoder coordinates \(JSJ\mathbf e_0/2=(1,1,-1,1,0,0,0,0)/2\). The isometry therefore fails to preserve \(q\Z^8\), the translations identifying the same message.
+
+In the affine group \(\Gamma\) of \cite[Eq.~(1.1)]{iben}, the rows of \(H\) supply the sign changes of the three generating involutions. Denote these affine maps by \(\widehat\alpha,\widehat\beta,\widehat\gamma\), with respective translations \(0,\mathbf e_6/2,(\mathbf e_5+\mathbf e_7)/2\) in unit-period coordinates. The flip set of \(\widehat\beta\) is the support of \(z_2\). Any signed permutation carrying \(z_2\) to \(\pm z_5\) conjugates this linear part to the unique group sign pattern of \(\widehat\alpha\widehat\beta\widehat\gamma\). But \(\widehat\beta\) fixes points, whereas \(\widehat\alpha\widehat\beta\widehat\gamma\) translates the unflipped coordinates \(5\) and \(6\) by \(1/2\). Conjugacy preserves fixed points. No translation added to such a permutation can make it normalize this affine group. Since \(\widehat\alpha\in\Gamma\), it induces the identity on the orbifold \(T^7/\Gamma\).
+
+\lead{Action on messages.}In decoder coordinates, \(\alpha\) preserves \(\Lambda\) and \(q\Z^8\). Represent the message class by \(2\xi+t\mathbf1\) modulo four. Negating the last four entries fixes all 128 classes with \(t=0\). For \(t=1\) it toggles the last four bits of \(\xi\), including its parity bit. Thus byte 128 goes to byte 240. The action on exact classes need not commute with rounding. Byte 16 has \(t=0\) and is fixed as a class, but reflecting coordinate \(j=4\) after encoding gives \(1664\bmod q\) in place of \(1665\bmod q\).
+
+\section{Equal variance, unequal higher moments}\label{sec:C}
+For \(x,y\) independent with eight independent \(\bd_2\) entries each, let \(v_\ast=d/2\) and \(Z=\ip{v_\ast}{x\star y}=x\T M y\). The matrix \(M\) has entries
+\[
+ M_{ij}=(-1)^{\lfloor(i+j)/8\rfloor}(v_\ast)_{(i+j)\bmod8},\qquad G=MM\T.
+\]
+Each row and column has squared norm two. The input variance is one and the fourth cumulant is \(\kappa=-1/2\). Thus \(\E Z=0\) and \(\E Z^2=\Tr G=16\) in all six classes. Conditioning first on \(x\) gives
+\[
+ \E[Z^4\mid x]=3(x\T Gx)^2+\kappa\sum_j ((M\T x)_j)^4 .
+\]
+In the first term, pairing the indices contributes \((\Tr G)^2+2\Tr(G^2)\) before multiplication by three, and the fourth cumulant adds \(\kappa\sum_i G_{ii}^2\). In the second term each column contributes three times the fourth power of its norm plus \(\kappa\sum_i M_{ij}^4\). Therefore
+\begin{equation}\label{mom}
+ \E Z^4=672+6\Tr(G^2)+\tfrac14\sum_{i,j}M_{ij}^4.
+\end{equation}
+For \(d_2\) and \(d_5\) the traces of \(G^2\) are 32 and 88, giving fourth moments 868 and 1201. This establishes a difference for a single product. It does not order the tails of the full noise. For example, \(o_4\) has a smaller fourth moment than \(o_0\) and a larger tail probability in Table~\ref{tab:classes}.
+
+\subt{A second upper bound}
+We can evaluate exponential moments directly in \eqref{mix}. For a scalar law \(F\), write \(M_F(t)=\sum_x F(x)e^{tx}\). A centered binomial has \(M_{\bd_\eta}(t)=\cosh(t/2)^{2\eta}\). For each compression coordinate use \(\max\{M_H(t),M_H(-t)\}\) at its scaled argument. This bounds both signs and permits the class reduction. Evaluate on the undoubled root \(v_i=d_i/2\), replacing the final compression by its worst-case debit in Model A.
+
+Let \(\mathcal M_i(t)\) be this bound on the projected exponential moment, and let \(b_i=1,2\) for the sparse and dense types, respectively. Put \(\tau_i=q/2-b_i\) in Model B. In Model A omit the final compression factor and reduce \(\tau_i\) by \(\norm{v_i}_1D_v\). For arbitrary positive \(t_i\), exponential Markov bounds on both signs give
+\[
+ \df\le 64\sum_i N_i e^{-t_i\tau_i}\mathcal M_i(t_i).
+\]
+At \(k=3,(10,4)\) the Model B choices in class order are
+\[
+ (t_0,\ldots,t_5)=10^{-5}(25389,25431,28172,22359,24193,19897).
+\]
+They give an upper bound of \(2^{-229.67}\) by direct evaluation of the sum. The six summands, including the factor 64, are also bounded by \((1,1,1,1,1,41005)/2^{245}\), respectively. These rational upper bounds suffice for the coarser \(2^{-229}\) comparison in Lean. Direct convolution gives \(2^{-235.24}\) for the same experiment.
+
+\subt{What the four sign changes control}
+Before compression, \(d_3,d_5\) in \eqref{mom} give 1009 and 1201. The final errors also distinguish the signs. For independent \(Z_j\sim H_4\),
+\[
+ \E\ip{d}{Z}^2=8\operatorname{Var}(Z_0)+\Big(\sum_j d_j\Big)^2(\E Z_0)^2 .
+\]
+The counts at \(-104,+104\) are eight and nine. Interior counts are symmetric, so \(\E Z_0=104/3329\). The sign sums \(-4\) and zero therefore yield different second moments.
+
+\section{A lower bound from one strict crossing}\label{sec:D}
+\begin{corollary}\label{cor:direct}
+For \(k=3\) and \((d_u,d_v)=(10,4)\), every fixed 32-byte message in Model B has probability greater than \(2^{-245.361}\) of incorrect decoding, averaged over keys and fresh encryption randomness. This improves on the uniform cutoff 3334 used for \(L_B\) in Table~\ref{tab:global}.
+\end{corollary}
+\begin{proof}
+Let \(m\) be the first byte, \(N=\ip{d_5}{w^{(0)}}\), and \(h=\ip{d_5}{\rho_m}=\delta_5(m)/4\). Since \(d_5\) has four signs of each kind, \(h=\ip{d_5}{\xi}/2\). The even parity of \(\xi\) makes this an integer from \(-2\) to \(2\). If \(a,b\) count the selected positive and negative positions, then \(a-b=2h\). Each choice of \(\xi\) allows two translate bits. Hence
+\[
+ \#\{m:\ip{d_5}{\rho_m}=h\}=2\sum_{a-b=2h}\binom4a\binom4b=2\binom8{4+2h}.
+\]
+The product terms in \(N\) are symmetric by their first inputs. The final independent errors also project symmetrically because \(d_5\) has equally many positive and negative entries. Thus the probability in Table~\ref{tab:direct} depends only on \(|h|\).
+
+\begin{table}[!htbp]
+\tbl{tab:direct}{Strict crossing in the direction \(d_5\). The counts include both signs of a nonzero shift.}
+\begin{grid}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}crrr@{}}
+\toprule
+\(|h|\) & Bytes & \multicolumn{2}{c}{\(\log_2\pr\{|N+h|>3329\}\)}\\
+& & Lower & Upper \\ \midrule
+0 & 140 & \(-245.360187\) & \(-245.360186\)\\
+1 & 112 & \(-245.352992\) & \(-245.352991\)\\
+2 & 4 & \(-245.331550\) & \(-245.331549\)\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+For \(h\ge0\) the entries sum \(\nu_{d_5}\) over \(n\ge3330-h\) and \(n\le-3330-h\). \ap{E} describes the arithmetic. The smallest lower endpoint is \(-245.360187\).
+
+To exclude a return to the same message, subtract the probability that any of the eight coordinates has magnitude at least 1664, as in \refsec{8}. The final terms cost at most \(2+104\), leaving 1558. For mutually independent \(X,Y\sim\bd_2\) and \(U\sim H_{10}\), finite sums give
+\[
+ M_1=\E\,2^{XY}=2689/2048,\qquad M_2=\E\,2^{X(Y+U)}=401898673/218169344 .
+\]
+Each product is symmetric because \(X\) and \(-X\) have the same law. There are 768 independent terms of each kind in one coordinate. Markov's inequality for both signs and eight coordinates gives a subtraction of at most \(16(M_1M_2)^{768}2^{-1558}<2^{-575}\). Since \(2^{-245.360187}-2^{-575}>2^{-245.361}\), the strict bound follows for every message.
+\end{proof}
+
+\section{Numerical enclosures for error probabilities}\label{sec:E}
+\subt{Integer coefficients}
+The Python programs construct the three projected masses in \eqref{law} without reading the archived distributions. For each of the \(5^8\) vectors \(x\) with entries in \([-2,2]\), assign its exact product weight using the counts \((1,4,6,4,1)\). Group equal sorted lists of the eight \emph{signed} coefficients \(a_j(x)\). Sorting is valid since the \(y_j\) are identically distributed and independent. Retaining the signs matters for \(G*H_{10}\). For \(d_2,d_3,d_5\) the counts are 1,890, 25,757, and 18,821.
+
+For each list multiply the eight generating polynomials, shifting negative exponents to nonnegative indices and restoring the shift after multiplication. In the larger mixture the total count is \(16^8(16\cdot3329)^8<2^{192}\). Packing one coefficient into each base-\(2^{192}\) digit therefore introduces no carries. The unpacked counts sum to the input mass in each mixture. For the independent final vector, combine its two coordinate distributions before projection.
+
+Set \(L_0=10^{128}\). For each normalized mass \(p\) store \(\lfloor L_0p\rfloor\). After convolving two such integer arrays, divide each entry by \(L_0\) rounding down. The packed product uses base \(10^{257}>L_0^2\). The program traps any inexact or rounded decimal multiplication and checks the full product mass before division. Pointwise lower bounds persist by nonnegativity. If the final integer array is \(a_n\), then for every event \(E\)
+\begin{equation}\label{lost}
+ \frac{\sum_{n\in E}a_n}{L_0}\le\pr(E)\le
+ \frac{\sum_{n\in E}a_n+L_0-\sum_n a_n}{L_0}.
+\end{equation}
+The missing numerators in the same order are 54,562, 163,214, and 186,114. For logarithms reduce to \(1\le y\le2\), put \(z=(y-1)/(y+1)\), and sum \(2\sum_{j=0}^{17}z^{2j+1}/(2j+1)\). The remainder lies between zero and \(2z^{37}/[37(1-z^2)]\). Divide by the corresponding enclosure of \(\log 2\) before restoring the binary exponent.
+
+\subt{The interval calculation}
+The C implementation uses directed 192-bit MPFR arithmetic. If the two retained arrays have upper masses \(R_1,R_2\) and omitted masses bounded by \(\epsilon_1,\epsilon_2\), add \(R_1\epsilon_2+\epsilon_1 R_2+\epsilon_1\epsilon_2\) to the mass discarded in the current product. This also covers the bounding measures in \refsec{8}, whose total masses may differ from one. The support cutoffs are 5400 for doubled projections and 2400 for scalar entries. The pruning threshold is \(2^{-500}\).
+
+The supplement compares the two calculations on 517 records for \(d_5/d_2\) and 519 for \(d_5/d_3\). Each set includes all 256 bytes under both tie conventions. For \(d_5/d_2\) the other five records are the rows of Table~\ref{tab:equal}. For \(d_5/d_3\) the other seven use unshifted tests at 3325 through 3330 and at 3334. Each integer enclosure lies inside the corresponding nine-place outward MPFR display. The second comparison also checks \(p_5\) itself and obtains the offsets through the polynomial encoder at all 32 block positions.
+
+\subt{Bounding measures}
+For \eqref{boundratio}, group the absolute projected coefficients only after making the compression measures even. The integer calculation uses a grid of \(10^{-114}\). If the total mass of a measure is \(M\), replace the unit total in \eqref{lost} by \(M\), evaluated before truncation. Each nonzero compression coefficient contributes \((q+1)/q\) to the mass of the upper product measure at the widths used here. A zero coefficient contributes one. Average these products over the input slices before taking convolution powers. Dividing each term by its own mass would invalidate the comparison.
+
+\subt{Exact scalar error counts}
+Let \(P(z)\) and \(Q_{\rm sc}(z)\) be the Laurent polynomials of integer outcome counts for \(Z_{\rm sc}\) and \(R_{\rm sc}\) in \eqref{scalarlaw}. A centered binomial input of parameter \(\eta\) contributes the count \(\binom{2\eta}{\eta+j}\) at \(j\). A compression input contributes its histogram over \(q\) residues. Put \(n=256k\). Reduce \(P(z)^nQ_{\rm sc}(z)\) modulo \(z^q-1\) and sum the coefficients indexed by \(I_b\) to obtain \(N_b\). This counts all wraps. The denominator is
+\[
+ C=P(1)^nQ_{\rm sc}(1)=q^{n+1}2^{(6\eta_1+4)n+4}.
+\]
+For the least exponent \(a\) of \(P\), set \(A_{\rm sc}=z^{-a}P\) and \(B_{\rm sc}=A_{\rm sc}^n\), with coefficients \(a_j\) and \(b_m\), respectively. Equating coefficients in \(A_{\rm sc} B_{\rm sc}'=n A_{\rm sc}'B_{\rm sc}\) gives
+\begin{equation}\label{scalarpower}
+ b_0=a_0^n,\qquad m a_0 b_m=\sum_{j=1}^{\min(m,\deg A_{\rm sc})}
+ ((n+1)j-m)a_j b_{m-j}\quad(m\ge1).
+\end{equation}
+Restore the shift \(na\) before collecting residues. The calculation checks \(2^{-100\ell}N_0^{100}>C^{100}\) by integer arithmetic. A second program convolves modulo \(q\). It raises the two product laws in \eqref{scalarlaw} separately to the power \(n\) by binary exponentiation from the least significant bit, combines them, then convolves with the final error law. It rounds initial masses and each folded convolution down to multiples of \(2^{-256}\). Adding the missing mass gives an upper endpoint as in \eqref{lost}. With this order the deficit is at most \(64{,}339\) grid units, below \(2^{-240}\). Each interval contains its corresponding \(N_b/C\).
+
+\section{Gaussian smoothing for the related lattices}\label{sec:F}
+The parity check in \refsec{3} gives a second way to compare the three lattices built from the same code. Table~\ref{tab:smooth} gives Gaussian widths sufficient to make the nonzero dual mass at most a chosen tolerance. Decreasing \(\epsilon\) from \(2^{-128}\) to \(2^{-164}\) illustrates the additional width needed by this sufficient estimate when the tolerance decreases by another 36 bits. None is a decryption failure target or a hypothesis in \eqref{law}.
+
+\subt{Construction and normalization}
+For a binary code \(C\) of length \(n\) put \(\Lambda(C)=(C+2\Z^n)/\sqrt2\). Taking integer pairings against \(\sqrt2\Z^n\) and then against representatives of \(C\) gives \(\Lambda(C)^*=\Lambda(C^\perp)\). The row space of \(H\) and its kernel give the Construction A models of \(E_7\) and \(E_7^*\), respectively \cite{sphere}. Indeed the first model is the section of \(\Lambda(\Hh)\) with coordinate zero fixed at zero. The normal is the root \(\sqrt2\,\mathbf e_0\). The extended code gives the self-dual \(E_8\).
+
+For \(\epsilon>0\) take \(\eta_\epsilon(\Lambda)\) to be the infimum of \(s>0\) such that \(\sum_{x\in\Lambda^*,\,x\ne0}\exp(-\pi s^2\norm x^2)\le\epsilon\) \cite{mr}. Set \(r=\exp(-2\pi s^2)\), \(A=\sum_{j\in\Z}r^{j^2}\) and \(B=\sum_{j\in\Z}r^{(j+1/2)^2}\). Each even coordinate contributes \(A\) and each odd coordinate \(B\). By the weight counts in \ap{A}, the three sums, including the origin, are
+\[
+ \begin{array}{cl}
+ \text{lattice being bounded} & \text{sum over its dual}\\[2pt]
+ E_8   & A^8+14A^4B^4+B^8\\
+ E_7   & A^7+7A^4B^3+7A^3B^4+B^7\\
+ E_7^* & A^7+7A^3B^4 .
+ \end{array}
+\]
+Subtract one before comparing with \(\epsilon\). For \(A\) and \(B\), the ratio of consecutive positive-side terms decreases. Thus the first omitted term divided by one minus the next ratio bounds each remaining half-tail.
+
+\begin{table}[!htbp]
+\tbl{tab:smooth}{Upper bounds on the smoothing parameter. Each printed decimal is an exact rational with denominator \(10^6\).}
+\begin{grid}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\(\epsilon\) & \(E_8\) & \(E_7\) & \(E_7^*\)\\ \midrule
+\(2^{-64}\)&2.816489&3.204371&2.798224\\
+\(2^{-128}\)&3.872073&4.436415&3.858808\\
+\(2^{-164}\)&4.354813&4.997703&4.343022\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+The interval calculation cross-checks \(E_8\) by the classical identity \(1+240\sum_{m\ge1}\sigma_3(m)r^m\) for its theta series \cite{sphere}. Here \(\sigma_3(m)=\sum_{d\mid m}d^3\). The tail from \(M\) on is at most \(300(r\,\dd/\dd r)^3[r^M/(1-r)]\), since \(\sum_{j\ge1}j^{-3}<5/4\) by summing the first two terms and integrating the remainder. These are sufficient widths, with no claim of optimality.
+
+\section{Decoder latency and complete decapsulation}\label{sec:G}
+We measured the codec and complete decapsulation separately on an Apple
+M4 Max. We used Apple Clang 21.0.0 with the same optimization and
+instruction set options for every implementation. The reference code
+and the two \(E_8\) implementations come from~\cite{kit}. These measurements
+replace the earlier summaries, for which only part of the trial data survives.
+
+We ran five cycles, reversing the program order on alternate cycles.
+Each cycle gave seven batches per operation. We divided each elapsed
+time by the number of calls and took the median of the seven values.
+All five cycles enter the tables. The system load varied during the study.
+
+\begin{table}[!htbp]
+\tbl{tab:latency}{Isolated non-inlined codec calls for a 32-byte message. Entries give the median and range across five cycles, in nanoseconds per call. Each batch contained 200,000 calls. Outer DIT sets the state around the loop. Per-call DIT saves and restores it on each call.}
+\begin{grid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Encoding} &\multicolumn{2}{c}{Decoding}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Implementation & Median & Range & Median & Range\\ \midrule
+Non-vector \(E_8\) & 25.37 & 25.02--25.78 & 1358.16 & 1351.45--1396.84\\
+NEON, outer DIT & 7.72 & 7.71--7.76 & 111.07 & 110.14--115.44\\
+NEON, per-call DIT & 34.45 & 34.20--35.17 & 147.76 & 146.05--151.54\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+In Table~\ref{tab:latency}, the ratio of the non-vector \(E_8\) median decoder
+time to the vector median was \(12.23\) with outer DIT and \(9.19\)
+with per-call DIT. Both implementations decode the same lattice.
+The scalar-message baseline in Table~\ref{tab:bench} instead decodes
+one bit per coefficient.
+
+\begin{table}[!htbp]
+\tbl{tab:bench}{Median time for complete decapsulation in nanoseconds per call. Each batch contained 5,000 calls cycling through 16 key and ciphertext pairs. The widths describe the \(E_8\) variant. Both variants share the standard baseline at their rank.}
+\begin{grid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrr@{}}
+\toprule
+\(k\)&Widths& Baseline & Non-vector \(E_8\)& NEON with per-call DIT\\ \midrule
+2 & (10,4) & 21121.85 & 22337.44 & 21061.57\\
+3 & (10,4) & 32582.82 & 33868.60 & 32594.77\\
+3 & (9,4) & 32582.82 & 33626.20 & 32830.70\\
+4 & (11,5) & 48025.88 & 49553.32 & 48301.82\\
+4 & (10,4) & 48025.88 & 55059.50 & 53679.58\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+For each cycle we divided the modified time by its same-rank baseline,
+subtracted one, and multiplied by 100. Table~\ref{tab:repeat} summarizes
+these five changes. Taking a ratio of the medians in Table~\ref{tab:bench}
+can give a different answer because those medians can come from
+different cycles.
+
+\begin{table}[!htbp]
+\tbl{tab:repeat}{Paired percentage changes in complete decapsulation time over five cycles. Each range runs from the smallest to the largest change. Positive values mean slower decapsulation.}
+\begin{grid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Non-vector \(E_8\)}&\multicolumn{2}{c}{NEON with per-call DIT}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\(k\)&Widths& Median & Range & Median & Range\\ \midrule
+2 & (10,4) & $+5.40$ & $[+4.78,+5.78]$ & $-0.62$ & $[-1.68,-0.04]$\\
+3 & (10,4) & $+3.90$ & $[+2.94,+16.41]$ & $+0.05$ & $[-0.36,+0.36]$\\
+3 & (9,4) & $+3.48$ & $[+1.96,+3.53]$ & $+0.76$ & $[+0.21,+1.54]$\\
+4 & (11,5) & $+3.12$ & $[+1.97,+3.47]$ & $+0.40$ & $[-0.20,+1.04]$\\
+4 & (10,4) & $+14.26$ & $[+13.44,+22.33]$ & $+11.72$ & $[+10.12,+20.37]$\\
+\bottomrule
+\end{tabular*}
+\end{grid}
+\end{table}
+
+At rank three and widths \((9,4)\), the median change for the vector
+implementation was \(+0.76\%\). Here the two ciphertext lengths
+were 992 and 1,088 bytes. Theorem~\ref{thm:primary} compares reliability
+at 992 bytes for both encodings. These measurements describe one
+machine. At rank four and widths \((10,4)\), both implementations took longer for complete decapsulation than both the \((11,5)\) standard baseline and the \((11,5)\) \(E_8\) runs in all five cycles. The additional decapsulation time (at least 5,000 nanoseconds per call above the \((11,5)\) \(E_8\) runs, and at least 4,900 nanoseconds above the standard baseline) exceeded the entire isolated \(E_8\) decoder time (about 150 nanoseconds vector and 1,360 nanoseconds non-vector), whose cycle medians changed by less than five nanoseconds, while complete encapsulation ran faster than in the \((11,5)\) \(E_8\) runs in every cycle. We did not identify the cause inside the compiled decapsulation binaries. The comparison changes both the code and the widths and gives no guarantee of a speed advantage or resistance to
+side channels.
+
+\section{An elementary bound for the uniform matrix experiment}\label{sec:H}
+Let \(\df_{\U}\) denote the lattice failure rate of \refsec{4} in the uniform matrix experiment.
+The first compression error is a function of \(A\T r+e_1\). To account for this dependence we use the case of the ring decomposition in \cite{qb,duriez,stehle} in which the entries of \(r\) generate the whole ring. We assume a uniform matrix independent of the sampled coefficients and retain the worst-case magnitude for the second compression error.
+
+\begin{proposition}\label{prop:crt}
+Let \(\pi_\eta\) be the probability that a polynomial with independent \(\bd_\eta\) coefficients has zero image in a specified factor \(\F_{q^2}\) of \(R_q\). For the experiment of \refsec{4}, averaging over the independent uniform matrix as part of key generation gives
+\begin{equation}\label{crt}
+ \df_{\U}\le U_A+128\pi_{\eta_1}^{\,k}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The element 17 has order 256 modulo 3329, since \(17^{128}\equiv-1\pmod q\). Its 128 odd powers \(\zeta_i=17^{2i+1}\) also have order 256 and cannot be squares because \((q-1)/2=1664\) is not divisible by 256. Consequently
+\[
+ X^{256}+1=\prod_{i=0}^{127}(X^2-\zeta_i),\qquad R_q\cong\prod_{i=0}^{127}\F_{q^2}.
+\]
+Fix all noise and secret draws. If the vector \(r\) is nonzero in each factor, the inner product with each independent uniform matrix column is uniform there. Independence of the columns and of the matrix components in the product ring gives exact uniformity of \(A\T r+e_1\) on \(R_q^k\). Thus \(\Delta u\) has the product law used by Model A on this event. We average over the matrix only after bounding the message maximum by the common event of \refsec{8}.
+
+Removing the good-event indicator can only increase this nonnegative bound. The probability that at least one factor vanishes is at most the sum of 128 factor probabilities. Within one factor the \(k\) input polynomials are independent. The factors need not be independent because we use a union bound. Substitution by an odd power permutes factors transitively and acts on coefficients by a signed permutation, so all factor probabilities agree. This proves \eqref{crt}.
+\end{proof}
+
+\subt{Computing the exceptional probability}
+For \(\zeta=17\) split the polynomial into even and odd coefficients. Each sum \(\sum_{j=0}^{127}x_j\zeta^j\bmod q\) has the same distribution. Starting at \(C_0(a)=\mathbf1_{\{a=0\}}\) on \(\F_q\), form
+\[
+ C_{j+1}(a)=\sum_{h=-\eta}^{\eta}\binom{2\eta}{\eta+h}C_j(a-h\zeta^j),\qquad
+ \pi_\eta=\left(\frac{C_{128}(0)}{2^{256\eta}}\right)^2 .
+\]
+The integer recurrence gives \(-23.401747\le\log_2\pi_\eta\le-23.401746\) for \(\eta=2,3\). Including \(U_A\), the upper bounds are \(2^{-39.80},2^{-63.20},2^{-86.60}\) for the three standard parameter sets \(k=2,3,4\), respectively, with the modified encoder. The second bound also holds for \(k=3,(9,4)\), and the third for \(k=4,(10,4)\). Charging failure probability one on the exceptional event makes this estimate conservative. It cannot tell us how often those vectors actually fail.
+
+\section{Three or more common zeros}\label{sec:I}
+We charge this event in full. It is small enough without any model for the noise on the event. The following norm argument avoids a separate enumeration of pairs.
+
+\lead{A simultaneous evaluation estimate.}Let \(P_\eta(L,\mathcal Z)\) be the probability that a length-\(L\) polynomial with independent \(\bd_\eta\) coefficients vanishes at every member of a set \(\mathcal Z\) of \(z\) distinct primitive \(2L\)-th roots in \(\F_q\). Here \(1\le z\le L\), and \(L\) is 128 or 32. By additive character orthogonality,
+\begin{equation}\label{fourier}
+ P_\eta(L,\mathcal Z)=q^{-z}\sum_{u\in\F_q^z} F(u)^\eta,\quad
+ F(u)=\prod_{t=0}^{L-1}\cos^2(\pi \psi_t/q),\quad
+ \psi_t=\sum_{\zeta\in \mathcal Z}u_\zeta\zeta^t\bmod q .
+\end{equation}
+Use centered integer lifts of \(\psi_t\). The characteristic function of a difference of two fair bits is the cosine squared. Integrating \(\tan x\ge x\) for \(0\le x<\pi/2\) gives \(F(u)\le\exp(-\pi^2\|\psi\|_2^2/q^2)\).
+
+If \(u\ne0\), Vandermonde independence gives \(\psi\ne0\). The integer matrix of multiplication by \(\sum_t \psi_t X^t\) modulo \(X^L+1\) is invertible over the rationals because this cyclotomic polynomial is irreducible. Modulo \(q\), the evaluation at a root \(\xi\) is zero unless \(\xi\zeta=1\) for some \(\zeta\in \mathcal Z\), by summing a geometric progression. Hence the rank modulo \(q\) is at most \(z\), and the integer determinant is divisible by \(q^{L-z}\) by Smith normal form. All columns are signed rotations of \(\psi\). Hadamard's inequality yields
+\begin{equation}\label{norm}
+ \|\psi\|_2^2/q^2\ge q^{-2z/L}.
+\end{equation}
+This argument uses the determinant method of Stehl\'e~\cite[\S2.1, p.~5]{stehle}.
+
+\lead{A pair at length 128.}For two roots \(\zeta,\xi\), split the coefficients by their index modulo four. If \(\zeta^4\ne\xi^4\), the four factors of \(F(u)\) are length-32 products with roots \(\zeta^4,\xi^4\), each after invertible rescaling of the two frequency variables. H\"older's inequality for the four factors bounds \(P_1(128,\{\zeta,\xi\})\) by \(P_4(32,\{\zeta^4,\xi^4\})\). Equations \eqref{fourier} and \eqref{norm} give at most \(q^{-2}+2^{-20}\), since \(q^{-4/32}>9/25\).
+
+If \(\zeta^4=\xi^4=\alpha\), group residues \(0,1\) and \(2,3\). Each group is an invertible linear image of two independent evaluations at \(\alpha\). The first matrix has rows \((1,\zeta),(1,\xi)\), and the second multiplies its rows by \(\zeta^2,\xi^2\). Cauchy--Schwarz bounds the probability of cancellation by the geometric mean of the two collision probabilities. Each is \(P_2(32,\{\alpha\})^2\), since the difference of independent \(\bd_1\) draws has law \(\bd_2\). This gives at most \((q^{-1}+2^{-17})^2\) using \(q^{-2/32}>3/5\). Both pair bounds are below \(2^{-19}\).
+
+\lead{A triple.}For \(z=3,L=128\) one has \(q^{-6/128}>2/3\). Thus for \(u\ne0\), \(F(u)^2\le 2^{-9}F(u)\). Separate the zero frequency in \eqref{fourier} and bound the remaining \(P_1\) by the probability of any constituent pair. For three prescribed roots all six parity polynomials of \(r\) must vanish there~\cite[Lemma 7, p.~13]{stehle}. They are independent. Taking the union over triples gives the charge
+\begin{equation}\label{triple}
+ \binom{128}{3}\left(q^{-3}+2^{-9}2^{-19}\right)^6 .
+\end{equation}
+In units of \(2^{-160}\) this rounds up to 1393. Retaining the larger of the two explicit pair bounds in place of \(2^{-19}\) gives 39 in the same units. The exponential comparisons above follow already from \(\pi>3.14\) and \(\log 2<0.694\).
+
+\Needspace{10\baselineskip}
+\begingroup
+\small
+\phantomsection\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}
+\bibitem{nist} National Institute of Standards and Technology.
+\source{https://doi.org/10.6028/NIST.FIPS.203}{Module-Lattice-Based Key-Encapsulation Mechanism Standard}.
+FIPS 203, 2024. See the compression maps and the K-PKE algorithms.
+
+\bibitem{paivapre} T. B. Paiva, M. A. Simplicio Jr., S. M. Hafiz,
+B. Yildiz, and E. L. Cominetti.
+\source{https://eprint.iacr.org/2024/1243}{Tailoring two-dimensional codes for structured lattice-based KEMs and applications to Kyber}.
+Cryptology ePrint Archive, 2024/1243. Cited section and figure follow the manuscript dated 6 August 2024 (posted 7 August 2024, distinct from later revisions at this identifier).
+
+\bibitem{barbosa} M. Barbosa, M. J. Kannwischer, T.-H. Lim, P. Schwabe, and P.-Y. Strub.
+\source{https://doi.org/10.1145/3719027.3765218}{Formally verified correctness bounds for lattice-based cryptography}. ACM CCS, 2025, 156--169.
+
+\bibitem{qb} A. Qayyum and S. V. Bezzateev.
+\source{https://zenodo.org/records/21458662}{Reproducibility artifact for dependency-preserving certified correctness bounds for ML-KEM}. Version 1.0.0, Zenodo, 2026.
+
+\bibitem{duriez} A. Duriez and C. Tommasini. \source{https://arxiv.org/abs/2609.09983}{Dependency-aware ROM/CBD correctness bounds for ML-KEM-768 at the heuristic failure scale}. arXiv:2609.09983, 2026.
+
+\bibitem{stehle} D. Stehl\'e. \source{https://eprint.iacr.org/2026/3104}{ML-KEM's failure probability is tiny, provably}. Cryptology ePrint Archive, 2026/3104. Received 28 November 2026. Locators follow the manuscript dated 23 November 2026.
+
+\bibitem{joyce} D. D. Joyce. \source{https://doi.org/10.4310/jdg/1214458109}{Compact Riemannian 7-manifolds with holonomy \(G_2\). I}.
+Journal of Differential Geometry 43 (1996), 291--328.
+
+\bibitem{iben} P. Iben. \emph{A self-contained computer-assisted existence proof for a metric of full \(G_2\) holonomy on a closed Joyce manifold at \(a=1/300\)}.
+Manuscript in the \source{https://doi.org/10.5281/zenodo.25029991}{Clean-Room Verification Kit, Zenodo, version~1.0.0}, 2026. See Eq.~(1.1) on p.~3 and Eq.~(2.1) on p.~5.
+
+\bibitem{saliba} C. Saliba, L. Luzzi, and C. Ling. \source{https://arxiv.org/abs/2001.04280}{A reconciliation approach to key generation based on Module-LWE}. \source{https://doi.org/10.1109/ISIT45174.2021.9517882}{IEEE ISIT, 2021, 1636--1641}.
+
+\bibitem{thesis} C. Saliba.
+\source{https://inspirehep.net/files/ba04040d5da90f7cb40023ddd7bd8e37}{Error correction and reconciliation techniques for lattice-based key generation protocols}. PhD thesis, CY Cergy Paris Universit\'e, 2022. See \S4.4 and Appendix C, particularly Remark C.1 and \S C.2.2.
+
+\bibitem{paiva} T. B. Paiva, M. A. Simplicio Jr., S. M. Hafiz, B. Yildiz, E. L. Cominetti, and H. S. Ogawa.
+\source{https://doi.org/10.46586/tches.v2025.i3.139-163}{Tailorable codes for lattice-based KEMs with applications to compact ML-KEM instantiations}.
+IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(3), 139--163.
+
+\bibitem{liu} S. Liu and A. Sakzad. \source{https://doi.org/10.1007/s10623-025-01640-w}{Lattice codes for CRYSTALS-Kyber}.
+Designs, Codes and Cryptography 93 (2025), 3181--3205.
+
+\bibitem{packed} S. Liu and A. Sakzad.
+\source{https://doi.org/10.1007/978-981-95-5099-9_12}{Compact lattice-coded (multi-recipient) Kyber without CLT independence assumption}. ASIACRYPT 2025, 363--395. Single-exchange figures follow Table~8 on p.~21 of \source{https://eprint.iacr.org/2025/1583}{ePrint 2025/1583} (distinct from the truncated packed parameters in Table~9 on p.~24).
+
+\bibitem{mtd} S. Liu and A. Sakzad. \source{https://arxiv.org/abs/2601.08452}{On the maximum toroidal distance code for lattice-based public-key cryptography}. \source{https://doi.org/10.1109/ISIT62367.2026.11653828}{IEEE ISIT, 2026, 1--6}. Corollary numbering follows arXiv:2601.08452v1.
+
+\bibitem{bobev} N. Bobev, T. Fischbacher, and K. Pilch.
+\source{https://doi.org/10.1007/JHEP01(2020)099}{Properties of the new \(\mathcal N=1\) AdS\(_4\) vacuum of maximal supergravity}. JHEP 01 (2020), 099. See \S7, p.~20 of the journal version, after (7.5).
+
+\bibitem{sphere} J. H. Conway and N. J. A. Sloane.
+\source{https://doi.org/10.1007/978-1-4757-6568-7}{Sphere packings, lattices and groups}. Third edition, Springer, 1999.
+
+\bibitem{fano} M. Rausch de Traubenberg and M. J. Slupinski.
+\source{https://arxiv.org/abs/2207.13946}{Commutation relations of \(\mathfrak g_2\) and the incidence geometry of the Fano plane}. arXiv:2207.13946, 2022. See Proposition 2.40 and Corollary 2.41.
+
+\bibitem{danvers} J.-P. D'Anvers, F. Vercauteren, and I. Verbauwhede.
+\source{https://doi.org/10.1007/978-3-030-25510-7_6}{The impact of error dependencies on Ring/Mod-LWE/LWR based schemes}. PQCrypto, 2019, 103--115.
+
+\bibitem{fang} B. Fang, S. Li, and Y. Zhao. \source{https://eprint.iacr.org/2026/1924}{Decryption-failure rate with multidimensional lattice decoders: unified framework, theory refinement, and more accurate evaluation}. Cryptology ePrint Archive, 2026/1924.
+
+\bibitem{cs} J. H. Conway and N. J. A. Sloane. \source{https://doi.org/10.1109/TIT.1982.1056484}{Fast quantizing and decoding algorithms for lattice quantizers and codes}. IEEE Transactions on Information Theory 28 (1982), 227--232.
+
+\bibitem{simon} L. Simon, D. Chisnall, and R. Anderson.
+\source{https://doi.org/10.1109/EuroSP.2018.00009}{What you get is what you C: controlling side effects in mainstream C compilers}. IEEE EuroS\&P, 2018, 1--15.
+
+\bibitem{kit} P. Iben. \source{https://doi.org/10.5281/zenodo.25017483}{Verification Kit, Codecs, Benchmarks, and Companion Preprint for ``Stride-32 E8 Coding for ML-KEM Variants''}. Zenodo, version 1.0.0, 2026. Separate \source{https://github.com/patrickiben/E8_MLKEM_Cert/tree/55c4c807f79a01f6d1edcd929c3256c4fd8a2743}{GitHub snapshot 55c4c80}.
+
+\bibitem{mr} D. Micciancio and O. Regev. \source{https://doi.org/10.1137/S0097539705447360}{Worst-case to average-case reductions based on Gaussian measures}. SIAM Journal on Computing 37 (2007), 267--302.
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,18 @@
+Prior publication statement
+
+Submission: "Minimum scalar ciphertext length and E8 compression," by Patrick Iben (Independent researcher).
+
+Earlier work
+Title: "Stride-32 E8 Coding for ML-KEM Variants: 86.55-Bit Per-Root Voronoi-Orbit Tail Anisotropy, Bandwidth Reduction, Constant-Time Auditing, and Machine-Checked Geometry"
+Author: Patrick Iben
+Date: December 9, 2026
+Venue: Zenodo deposit "Verification Kit, Codecs, Benchmarks, and Companion Preprint for 'Stride-32 E8 Coding for ML-KEM Variants'," version 1.0.0, DOI 10.5281/zenodo.25017483. The preprint has not been peer reviewed, was not presented at any meeting, and had no sponsor.
+Citation in the submission: reference [22].
+File provided: e8_mlkem_eprint.pdf, the preprint file in that deposit.
+
+How the submission differs
+The earlier preprint estimated and certified decryption failure rates, ciphertext sizes, smoothing bounds, and decapsulation latency for stride-32 E8 variants of ML-KEM.
+
+The submission's two main results are new. Section 11 proves Theorem 1: under the stated model, all 40,920 scalar width allocations through 1,056 bytes exceed the 2^-128 failure target, so 1,088 bytes is the scalar minimum, and the usual scalar widths at 1,088 bytes give failure probability below 2^-144. Section 10 proves Theorem 2: a stride-32 E8 encoding gives failure probability below 2^-130.94 at 992 bytes under the same law, a saving of 96 bytes. The earlier deposit predates both sections. Their proofs condition on the first compression error, control the input law of the second compressor, and bound the overlap of bit errors where a single-coordinate bound is insufficient. None of this appears in the earlier preprint.
+
+The submission reuses the reference code and the two E8 implementations from the earlier deposit (repository commit 55c4c80) and cites them there. It uses the coordinates of a different geometry manuscript than the earlier deposit does. Appendix G reports new timing measurements that replace the earlier summaries.
