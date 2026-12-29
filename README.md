@@ -4,9 +4,9 @@ Patrick Iben, Independent researcher · patrickiben@gmail.com · ORCID [0009-000
 
 **Status:** submitted to *IEEE Transactions on Information Theory* on December 14, 2026 (Regular Manuscript, Coding and Decoding).
 
-**Preprint:** [preprint/Iben_2026_Minimum_scalar_ciphertext_length_and_E8_compression.pdf](preprint/Iben_2026_Minimum_scalar_ciphertext_length_and_E8_compression.pdf)
+**[Read the preprint (PDF)](preprint/Iben_2026_Minimum_scalar_ciphertext_length_and_E8_compression.pdf)** · [Open the interactive lab](https://patrickiben.github.io/E8_TIT_Submission_2026-12-14/)
 
-**Interactive lab:** [https://patrickiben.github.io/E8_TIT_Submission_2026-12-14/](https://patrickiben.github.io/E8_TIT_Submission_2026-12-14/)
+[One-page reference](education/teaching/E8_QC14_One_Pager.pdf) · [Study guide](education/teaching/E8_QC14_Study_Guide.pdf) · [Reading companion](education/teaching/E8_QC14_Companion.pdf) · [Slides](education/teaching/E8_QC14_Slides.pdf)
 
 ## Abstract
 
