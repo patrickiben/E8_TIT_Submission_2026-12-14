@@ -4,6 +4,10 @@ Patrick Iben, Independent researcher · patrickiben@gmail.com · ORCID [0009-000
 
 **Status:** submitted to *IEEE Transactions on Information Theory* on December 14, 2026 (Regular Manuscript, Coding and Decoding).
 
+How does the choice of lattice geometry affect the length of a ciphertext? This paper compares scalar and E₈ compression in a uniform-matrix model.
+
+**For a first reading**, open the interactive lab alongside the one-page reference. The study guide and reading companion follow the argument in more depth. The preprint gives the precise model and assumptions.
+
 **[Read the preprint (PDF)](preprint/Iben_2026_Minimum_scalar_ciphertext_length_and_E8_compression.pdf)** · [Open the interactive lab](https://patrickiben.github.io/E8_TIT_Submission_2026-12-14/)
 
 [One-page reference](education/teaching/E8_QC14_One_Pager.pdf) · [Study guide](education/teaching/E8_QC14_Study_Guide.pdf) · [Reading companion](education/teaching/E8_QC14_Companion.pdf) · [Slides](education/teaching/E8_QC14_Slides.pdf)
